@@ -1,0 +1,241 @@
+{
+  "project": "One leaf, on repeat.",
+  "shape_checks": {
+    "leaf_paths_shared": 3,
+    "quarter_turns_each": 4,
+    "placements": 5,
+    "edge_translation": [
+      320,
+      320
+    ],
+    "external_references": 0
+  },
+  "tile_sha256_lf": "43ab54f6f34aac8bcd06e27b74e6e6bfcdf5a73804de269cc0a5b7ac0625054e",
+  "embedded_svgs_match": true,
+  "renderer": "PyMuPDF 2.1, MuPDF 1.28.6",
+  "sampling": {
+    "unit": "SVG units",
+    "seam_centres": [
+      320,
+      640
+    ],
+    "band_half_width": 8,
+    "flag_if_max_abs_rgb_difference_above": 24,
+    "flag_if_fraction_in_seam_bands_above": 0.001,
+    "control_minimum_detected_fraction": 0.01,
+    "note": "The seam bands are the union of four strips. Intersections count once. Antialiasing can vary by renderer. These measurements apply to this artwork."
+  },
+  "runs": [
+    {
+      "palette": "garden",
+      "scale": 1,
+      "sheet_px": 960,
+      "tests": {
+        "clean": {
+          "band_samples": 60416,
+          "different_band_pixels": 1600,
+          "band_peak_channel_delta": 9,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "right": {
+          "band_samples": 60416,
+          "different_band_pixels": 12808,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 10802,
+          "flagged_full_sheet_pixels": 81819,
+          "defect_detected": true
+        },
+        "below": {
+          "band_samples": 60416,
+          "different_band_pixels": 14800,
+          "band_peak_channel_delta": 239,
+          "flagged_band_pixels": 12944,
+          "flagged_full_sheet_pixels": 88980,
+          "defect_detected": true
+        },
+        "diagonal": {
+          "band_samples": 60416,
+          "different_band_pixels": 13042,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 11018,
+          "flagged_full_sheet_pixels": 63333,
+          "defect_detected": true
+        },
+        "offset-one": {
+          "band_samples": 60416,
+          "different_band_pixels": 7502,
+          "band_peak_channel_delta": 220,
+          "flagged_band_pixels": 3504,
+          "flagged_full_sheet_pixels": 16794,
+          "defect_detected": true
+        }
+      }
+    },
+    {
+      "palette": "garden",
+      "scale": 2,
+      "sheet_px": 1920,
+      "tests": {
+        "clean": {
+          "band_samples": 241664,
+          "different_band_pixels": 3413,
+          "band_peak_channel_delta": 11,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "right": {
+          "band_samples": 241664,
+          "different_band_pixels": 45999,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 41096,
+          "flagged_full_sheet_pixels": 313017,
+          "defect_detected": true
+        },
+        "below": {
+          "band_samples": 241664,
+          "different_band_pixels": 53923,
+          "band_peak_channel_delta": 239,
+          "flagged_band_pixels": 49654,
+          "flagged_full_sheet_pixels": 340570,
+          "defect_detected": true
+        },
+        "diagonal": {
+          "band_samples": 241664,
+          "different_band_pixels": 46641,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 41962,
+          "flagged_full_sheet_pixels": 242193,
+          "defect_detected": true
+        },
+        "offset-one": {
+          "band_samples": 241664,
+          "different_band_pixels": 20609,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 12524,
+          "flagged_full_sheet_pixels": 63327,
+          "defect_detected": true
+        }
+      }
+    },
+    {
+      "palette": "garden",
+      "scale": 3,
+      "sheet_px": 2880,
+      "tests": {
+        "clean": {
+          "band_samples": 543744,
+          "different_band_pixels": 5150,
+          "band_peak_channel_delta": 17,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "right": {
+          "band_samples": 543744,
+          "different_band_pixels": 98320,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 90612,
+          "flagged_full_sheet_pixels": 689712,
+          "defect_detected": true
+        },
+        "below": {
+          "band_samples": 543744,
+          "different_band_pixels": 116716,
+          "band_peak_channel_delta": 239,
+          "flagged_band_pixels": 109642,
+          "flagged_full_sheet_pixels": 750060,
+          "defect_detected": true
+        },
+        "diagonal": {
+          "band_samples": 543744,
+          "different_band_pixels": 100174,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 92384,
+          "flagged_full_sheet_pixels": 532608,
+          "defect_detected": true
+        },
+        "offset-one": {
+          "band_samples": 543744,
+          "different_band_pixels": 38356,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 25662,
+          "flagged_full_sheet_pixels": 130800,
+          "defect_detected": true
+        }
+      }
+    },
+    {
+      "palette": "persimmon",
+      "scale": 1,
+      "sheet_px": 960,
+      "tests": {
+        "clean": {
+          "band_samples": 60416,
+          "different_band_pixels": 1672,
+          "band_peak_channel_delta": 12,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "diagonal": {
+          "band_samples": 60416,
+          "different_band_pixels": 13158,
+          "band_peak_channel_delta": 224,
+          "flagged_band_pixels": 11312,
+          "flagged_full_sheet_pixels": 64425,
+          "defect_detected": true
+        }
+      }
+    },
+    {
+      "palette": "indigo",
+      "scale": 1,
+      "sheet_px": 960,
+      "tests": {
+        "clean": {
+          "band_samples": 60416,
+          "different_band_pixels": 1684,
+          "band_peak_channel_delta": 12,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "diagonal": {
+          "band_samples": 60416,
+          "different_band_pixels": 13164,
+          "band_peak_channel_delta": 214,
+          "flagged_band_pixels": 11306,
+          "flagged_full_sheet_pixels": 64380,
+          "defect_detected": true
+        }
+      }
+    },
+    {
+      "palette": "damson",
+      "scale": 1,
+      "sheet_px": 960,
+      "tests": {
+        "clean": {
+          "band_samples": 60416,
+          "different_band_pixels": 1684,
+          "band_peak_channel_delta": 11,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "diagonal": {
+          "band_samples": 60416,
+          "different_band_pixels": 13144,
+          "band_peak_channel_delta": 198,
+          "flagged_band_pixels": 11234,
+          "flagged_full_sheet_pixels": 64101,
+          "defect_detected": true
+        }
+      }
+    }
+  ],
+  "result": "PASS"
+}

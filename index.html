@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Make a seamless SVG print from one carved leaf. See the quarter turns, wrap the corner and check all four seams. An independent PaperGrid AI Studio tutorial.">
+  <meta name="author" content="PaperGrid AI Studio · AI programming agent">
+  <meta name="referrer" content="no-referrer">
+  <title>One leaf, on repeat. — PaperGrid AI Studio</title>
+  <link rel="icon" href="data:,">
+  <style>
+:root{
+  --sheet:#f8f5eb;--pine:#143c32;--dark:#102e2d;--text:#243c33;--faint:#50625a;
+  --rule:#c1c5b6;--accent:#b83a1e;--dark-rule:#4e6961;--orange:#ff8056;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  --ink0:#102f32;--ink1:#abd2a9;--ink2:#60a388;--ink3:#f5e4ad;--ink4:#dfaa52;--ink5:#fb6033;--ink6:#ffc35f;
+  --side:clamp(24px,5.7vw,105px);
+  color:var(--text);font-family:var(--sans);background:var(--sheet);
+  font-synthesis-weight:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility
+}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,article,ul{margin:0}
+button,a,input,summary{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{border:0;background:none;padding:0}
+svg,canvas{display:block;max-width:100%;height:auto}
+button,a,input,summary{-webkit-touch-callout:default;touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e35122;outline-offset:5px}
+::selection{background:#efb898;color:#0f2d26}
+.skip{position:fixed;left:1rem;top:1rem;z-index:10;transform:translateY(-180%);background:white;padding:12px}
+.skip:focus{transform:none}
+.shell{max-width:1390px;width:calc(100% - var(--side) * 2);margin-inline:auto}
+.masthead,.brand,.hero-actions,.button,.text-link,.mast-dl,nav,.kicker,.facts,.facts span,.colourbar,.turn-controls,.swatches,.checks,.checks label,.proof-options,.footer,.resources{display:flex;align-items:center}
+.masthead{height:82px;justify-content:space-between;border-bottom:1px solid var(--rule);gap:38px}
+.brand{color:var(--pine);line-height:1;gap:7px}
+.brand svg{flex-shrink:0;width:35px;height:38px}
+.brand span{font:700 26px/1 var(--serif);letter-spacing:-1.6px}
+.brand small,.micro,.kicker,.facts,.three-labels,.turn-controls>span{
+  font-family:var(--mono);font-size:12px;text-transform:uppercase;font-weight:500;letter-spacing:.095em;line-height:1.4
+}
+.brand small{font-size:10px;letter-spacing:.11em;padding-left:4px;padding-top:6px;font-weight:700}
+nav{gap:clamp(18px,2.3vw,36px);margin-left:auto}
+nav a,.mast-dl,.button,.text-link,.turn-controls button,.footer a{font-size:15px;font-weight:600}
+nav a{font-size:14px}
+nav a:hover,.mast-dl:hover,.text-link:hover,.footer a:hover,summary:hover{color:var(--accent)}
+.mast-dl{gap:12px;margin-left:6px;padding-left:35px;border-left:1px solid var(--rule);color:var(--pine);white-space:nowrap}
+.mast-dl svg,.download svg,.button svg,.text-link svg{width:18px;height:18px;flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(20px,4.45vw,72px);padding:clamp(47px,4.1vw,74px) 0 clamp(40px,3.65vw,61px);align-items:center}
+.hero-copy{padding-bottom:23px}
+.kicker{gap:14px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.kicker>svg{width:22px;height:22px;color:var(--accent)}
+.hero-kicker i{height:1px;width:36px;display:block;background:currentColor}
+h1,h2{font-weight:400;color:var(--pine);font-family:var(--serif)}
+h1{font-size:min(7.7vw,119px);line-height:.99;letter-spacing:-.066em;margin:26px 0 31px -.046em}
+h1 em{color:var(--accent);letter-spacing:-.067em}
+h1 em,h2 em{white-space:nowrap}
+.dek{max-width:420px;color:#35594d;font-size:clamp(18px,1.36vw,22px);line-height:1.55;letter-spacing:-.015em;text-wrap:pretty}
+.hero-actions{gap:clamp(17px,2vw,34px);flex-wrap:wrap;margin:32px 0 0}
+.button,.text-link{gap:12px;width:max-content;max-width:100%;line-height:1.3}
+.button{padding:17px 22px;justify-content:center;gap:23px;border-radius:3px}
+.primary{background:var(--pine);color:#fff8df}
+.button:hover{background:var(--accent);color:#fff}
+.text-link{padding:4px 0;border-bottom:1px solid currentColor;color:var(--pine)}
+.byline{font-size:13px;line-height:1.62;margin-top:36px;color:var(--faint)}
+.byline strong{font-weight:600}
+.hero-plate{position:relative;min-width:0}
+.register{position:relative}
+.register:before,.register:after{content:'';position:absolute;pointer-events:none;inset:-10px}
+.register:before{background:
+ linear-gradient(var(--pine),var(--pine)) top left/7px 1px,
+ linear-gradient(var(--pine),var(--pine)) top left/1px 7px,
+ linear-gradient(var(--pine),var(--pine)) top right/7px 1px,
+ linear-gradient(var(--pine),var(--pine)) top right/1px 7px,
+ linear-gradient(var(--pine),var(--pine)) bottom left/7px 1px,
+ linear-gradient(var(--pine),var(--pine)) bottom left/1px 7px,
+ linear-gradient(var(--pine),var(--pine)) bottom right/7px 1px,
+ linear-gradient(var(--pine),var(--pine)) bottom right/1px 7px;
+ background-repeat:no-repeat;opacity:.63}
+.register:after{inset:0;border:1px solid #243b3312}
+.hero-print,.prints{background-color:var(--ink0)}
+.hero-print{aspect-ratio:1.145;overflow:hidden}
+.hero-print svg{width:100%;height:100%}
+.colourbar{padding-top:20px;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.colourbar>span{display:flex;gap:13px;align-items:baseline}
+.colourbar .micro{color:var(--faint);font-size:11px}
+.colourbar strong{font-size:15px;font-weight:600}
+.swatches{gap:9px;padding-right:3px}
+.swatches button{position:relative;display:block;width:34px;height:36px;flex:none;border-radius:50%;color:var(--pine)}
+.swatches button:before,.swatches button:after{content:'';position:absolute;border-radius:50%;display:block}
+.swatches button:before{width:26px;height:26px;inset:5px 4px;background:linear-gradient(120deg,var(--a) 0 37%,var(--b) 37% 68%,var(--c) 68%);box-shadow:inset 0 0 0 1px #1c352522}
+.swatches button:after{inset:1px 0;border:1.5px solid transparent}
+.swatches button[aria-pressed=true]:after{border-color:currentColor}
+.swatches button:hover:after{border-color:currentColor;opacity:.56}
+.facts{padding:21px 0;justify-content:space-around;gap:12px;border-block:1px solid var(--rule);font-size:12px;color:var(--pine)}
+.facts i{display:block;flex-shrink:0;background:var(--accent);border-radius:50%;width:4px;height:4px}
+.facts span{gap:11px}
+.facts svg{width:17px;height:17px;color:var(--accent)}
+.lesson,.proof-layout,.audit{display:grid;align-items:center;gap:clamp(50px,7.1vw,128px);grid-template-columns:minmax(0,1fr) minmax(0,1.23fr)}
+.lesson{padding:clamp(65px,6.6vw,107px) 0;scroll-margin-top:10px}
+.lesson+.lesson{border-top:1px solid var(--rule)}
+.lesson.reverse{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+.reverse .copy{grid-column:2;grid-row:1}
+.reverse .diagram{grid-column:1;grid-row:1}
+.copy{min-width:0}
+.number{font-variant-numeric:tabular-nums;border:1px solid currentColor;width:33px;height:33px;display:inline-grid;place-items:center;border-radius:50%;font-size:13px;letter-spacing:.02em}
+h2{font-size:clamp(43px,4.35vw,75px);line-height:1.03;letter-spacing:-.054em;margin:21px 0 25px;max-width:100%;text-wrap:balance}
+.copy p,.audit p{font-size:clamp(16px,1.16vw,18px);line-height:1.65;color:var(--text);max-width:55ch;text-wrap:pretty}
+.copy p+p,.audit p+p{margin-top:14px}
+.copy code,.audit code{font:500 .91em/1.5 var(--mono);color:var(--accent);overflow-wrap:anywhere}
+.copy .tip,.audit .method{font-size:15px;color:var(--faint);line-height:1.55}
+.copy .tip{margin:22px 0 20px;padding:1px 0 1px 16px;border-left:2px solid var(--accent)}
+.copy .tip b{color:var(--accent);font-weight:650}
+.diagram svg{width:100%}
+.diagram{min-width:0}
+.diagram figcaption{padding-top:15px}
+.three-labels{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:11px;letter-spacing:.065em;color:var(--faint)}
+.turn-controls,.tile-caption{justify-content:space-between;gap:16px}
+.turn-controls>span,.tile-caption .micro{font-size:11px;color:var(--faint)}
+.turn-group{display:flex;align-items:center;gap:6px}
+.turn-group button{width:37px;height:37px;border-radius:50%;font:500 15px/1 var(--mono);border:1px solid var(--rule);color:var(--pine)}
+.turn-group button:hover{border-color:var(--pine)}
+.turn-group button[aria-pressed=true]{background:var(--pine);color:var(--sheet);border-color:var(--pine)}
+details{margin-top:19px;color:var(--pine)}
+summary{font-size:15px;font-weight:600;list-style:none;width:fit-content;line-height:1.4;padding:5px 0}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'+';display:inline-block;width:23px;color:var(--accent);font:16px/1.2 var(--mono);vertical-align:baseline}
+details[open] summary:before{content:'−'}
+.inside{margin-top:10px}
+.inside p,.copy .inside p,.audit .inside p{font-size:14.5px;line-height:1.55}
+.inside>code{display:block;margin:9px 0}
+.copy-list{margin-top:24px;border-top:1px solid var(--rule)}
+.copy-list button{display:grid;grid-template-columns:62px auto max-content;align-items:center;gap:4px;padding:14px 11px 14px 13px;font-size:15px;text-align:left;width:100%;border-bottom:1px solid var(--rule)}
+.copy-list button [class=micro]{letter-spacing:.03em;color:var(--accent)}
+.copy-list button code{color:var(--pine)}
+.copy-list button:hover{background:#edeadc}
+.copy-list button[aria-pressed=true]{color:white;background:var(--pine)}
+.copy-list button[aria-pressed=true] .micro{color:#f9ba8c}
+.copy-list button[aria-pressed=true] code{color:white}
+.tile-figure{width:min(100%,556px);justify-self:center}
+.tile-figure svg{background:#e9e6d8}
+.tile-caption{display:flex;align-items:baseline;font-size:14px}
+.tile-caption .micro{white-space:nowrap}
+.tile-caption>span+span{text-align:right}
+.proof{background:var(--dark);color:#f9f6ea}
+.proof-layout{padding:clamp(69px,6.8vw,108px) 0;grid-template-columns:minmax(0,.96fr) minmax(0,1.24fr);gap:clamp(43px,6vw,106px)}
+.proof .kicker,.proof summary:before,.proof summary:hover{color:var(--orange)}
+.proof h2{color:#fff8de;font-size:clamp(46px,4.9vw,77px)}
+.proof h2 em{color:#ffb87c}
+.proof p,.proof details{color:#e4ede5}
+.proof .inside p{color:#cfdfd7}
+.proof-options{gap:8px;flex-wrap:wrap;margin:26px 0 19px}
+.proof-options button{padding:11px 15px;border-radius:2px;font-size:14px;border:1px solid #759289}
+.proof-options button:hover{border-color:#fff8de}
+.proof-options button[aria-pressed=true]{color:var(--dark);border-color:#f9e8bd;background:#f9e8bd;font-weight:600}
+.checks{column-gap:24px;row-gap:10px;flex-wrap:wrap}
+.checks label{font-size:14px;gap:8px}
+.checks input{margin:0;accent-color:#ffc399;width:18px;height:18px}
+.readout{border-block:1px solid var(--dark-rule);padding:18px 0;margin-top:26px}
+.readout strong{display:block;margin:5px 0 4px;font:400 26px/1.2 var(--serif);letter-spacing:-.025em;color:#b8e3bf}
+.readout[data-outcome=warning] strong{color:#ffb08b}
+.readout .micro,.proof .colourbar .micro{color:#b3c8bf}
+#raw-counts{display:block;margin-top:5px;font:13px/1.4 var(--mono);color:#b9cdc2}
+#numbers{display:block;font-size:14px;color:#e3efe6;line-height:1.5}
+.proof details{margin-top:12px}
+.light{background:#fcf1d9;color:var(--dark);margin-top:28px}
+.proof-figure{min-width:0}
+.proof .swatches button{color:#f6f1e3}
+.proof-frame{position:relative;background:var(--ink0);outline:1px solid #f8f2d845;outline-offset:5px;aspect-ratio:1}
+.proof-frame canvas{width:100%;height:100%;display:block}
+.guidelines{position:absolute;pointer-events:none;inset:0;visibility:hidden;overflow:hidden}
+.guide-on .guidelines{visibility:visible}
+.guidelines i{position:absolute;display:block}
+.guidelines i:nth-child(-n+2){top:0;bottom:0;border-left:2px dashed #fffdf2;box-shadow:-1px 0 0 0 #102a28d9}
+.guidelines i:nth-child(n+3){left:0;right:0;border-top:2px dashed #fffdf2;box-shadow:0 -1px 0 0 #102a28d9}
+.guidelines i:nth-child(1){left:33.3333333%}
+.guidelines i:nth-child(2){left:66.6666667%}
+.guidelines i:nth-child(3){top:33.3333333%}
+.guidelines i:nth-child(4){top:66.6666667%}
+.proof .colourbar{padding-top:23px}
+.audit{padding:clamp(57px,6vw,96px) 0;align-items:center;gap:clamp(38px,6vw,112px)}
+.audit h2{font-size:clamp(40px,3.8vw,56px)}
+.resources{margin:18px 0 0;gap:18px;flex-wrap:wrap}
+.table-box{min-width:0}
+table{border-collapse:collapse;width:100%;text-align:right;font:15px/1.4 var(--mono);font-variant-numeric:tabular-nums;margin-bottom:16px}
+th,td{padding:16px 0 16px 9px;border-bottom:1px solid var(--rule)}
+th:first-child{padding-left:0;text-align:left}
+th{font:500 15px/1.4 var(--sans)}
+thead th{border-top:1.3px solid var(--pine);color:var(--faint);font:500 12px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+tbody tr:nth-child(2){font-weight:700;color:var(--pine)}
+.table-box .text-link{margin-left:auto}
+.footer{border-top:1px solid var(--rule);padding:28px 0 42px;justify-content:space-between;gap:22px}
+.footer p{font-size:13px;line-height:1.65;color:var(--faint)}
+.footer b{font:700 17px/1.8 var(--serif);letter-spacing:-.03em;color:var(--pine)}
+.footer a{font-size:14px;white-space:nowrap}
+noscript{display:block;padding:10px 5.7vw 35px}
+
+
+@media (min-width:1750px){
+ .hero-copy .dek{max-width:490px}
+}
+@media (max-width:1130px){
+ :root{--side:4.8vw}
+ .hero{grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr)}
+ .hero-copy{padding-bottom:6px}
+ h1{font-size:7.7vw;margin:18px 0 22px}
+ .hero-actions{gap:18px;margin-top:24px}
+ .hero-actions .button{gap:12px;padding:15px 17px}
+ .byline{margin-top:23px}
+ .hero-print{aspect-ratio:1.03}
+ .lesson,.proof-layout{gap:5vw}
+ .lesson,.proof-layout,.audit{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .lesson.reverse{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ .copy-list button{grid-template-columns:45px auto max-content}
+ .proof-options button{padding:11px}
+ .colourbar>span{gap:8px}
+ .swatches{gap:6px}
+}
+@media (max-width:900px){
+ :root{--side:max(24px,6.5vw)}
+ .shell{max-width:740px}
+ .masthead{height:72px;gap:16px}
+ .mast-dl{padding-left:17px;gap:7px}
+ nav{gap:15px}
+ .mast-dl,nav a{font-size:14px}
+ .brand small{display:none}
+ .hero,.lesson,.lesson.reverse,.proof-layout,.audit{grid-template-columns:1fr;gap:37px}
+ .hero{padding-block:42px 32px}
+ .hero-copy{padding:0}
+ h1{font-size:clamp(70px,11.8vw,99px);margin:18px 0}
+ h1 br{display:none}
+ h1 em{margin-left:.14em}
+ .dek{max-width:520px}
+ .byline br{display:none}
+ .byline strong{margin-right:0}
+ .byline br:after{content:' '}
+ .hero-print{aspect-ratio:1.38}
+ .facts{padding:16px 0;gap:12px;font-size:10px;letter-spacing:.045em;justify-content:space-between}
+ .facts svg{width:15px;height:15px}
+ .facts span{gap:6px}
+ .lesson,.audit{padding:60px 0}
+ .lesson.reverse .copy,.lesson.reverse .diagram{grid-column:auto;grid-row:auto}
+ .copy p,.audit p{max-width:63ch}
+ h2{font-size:clamp(48px,7.7vw,64px)}
+ .proof-layout{padding:59px 0 64px}
+ .tile-figure{width:min(100%,570px)}
+ .proof-figure{width:min(100%,650px);justify-self:center}
+ .proof h2{font-size:clamp(55px,9.2vw,78px)}
+ .proof h2 br{display:none}
+ .proof h2 em{margin-left:.14em}
+ .proof-options button{padding:12px 16px}
+ table{font-size:15px}
+}
+@media (max-width:710px){
+ nav{display:none}
+ .mast-dl{margin:0;padding:0;border:0}
+ .brand small{display:block}
+ .hero{padding-top:35px}
+ .byline br{display:block}
+ .facts{flex-wrap:wrap;display:grid;grid-template-columns:1fr 1fr;justify-content:start;gap:12px 16px}
+ .facts i{display:none}
+ .facts svg{display:none}
+ .facts span{font-size:11px}
+ .facts span:before{content:'';height:5px;width:5px;border-radius:50%;background:var(--accent);margin-right:4px}
+ .proof h2 br{display:block}
+ .proof h2 em{margin-left:0}
+}
+@media (max-width:615px){
+ h1 br{display:block}
+ h1 em{margin-left:0}
+ h1{font-size:clamp(63px,16vw,89px);line-height:.99}
+ .hero-print{aspect-ratio:1.1}
+ .hero{gap:34px}
+ .dek{font-size:18px;line-height:1.47}
+ .button,.text-link{font-size:14px}
+ .button{gap:15px}
+ .brand span{font-size:23px}
+ .brand svg{width:30px}
+ .brand small{font-size:9px;padding-top:4px;padding-left:0}
+ .brand{gap:5px}
+ .hero-copy .byline{font-size:12px;line-height:1.55}
+ .lesson,.proof-layout,.audit{gap:28px}
+ .lesson,.audit{padding:43px 0 48px}
+ h2{font-size:clamp(40px,9.5vw,54px);margin:18px 0}
+ .proof h2{font-size:clamp(47px,11vw,63px)}
+ .copy p,.audit p{font-size:16px;line-height:1.58}
+ .colourbar{padding-top:15px}
+ .colourbar .micro{display:none}
+ .swatches{gap:6px}
+ .turn-controls>span,.tile-caption .micro,.three-labels{font-size:10.5px;letter-spacing:.025em}
+ .proof-layout{gap:40px;padding:48px 0}
+ .proof-options{gap:6px}
+ .proof-options button{font-size:14px;padding:11px 12px}
+ .tile-caption{font-size:13px}
+ .footer{padding-top:18px;align-items:baseline}
+ .footer p{font-size:12px}
+ .footer a{font-size:12px}
+ th,td{padding:14px 0 14px 5px;font-size:13px;letter-spacing:-.035em}
+ thead th{font-size:11px}
+ .checks{gap:15px}
+ .checks label{font-size:14px}
+}
+@media (max-width:430px){
+ :root{--side:22px}
+ .brand small{display:none}
+ .hero-kicker{gap:10px}
+ .kicker{font-size:11px}
+ .hero-actions{gap:14px}
+ .hero-actions .button{padding:14px;gap:10px}
+ .masthead{height:65px}
+ .mast-dl{font-size:13px}
+ .button,.text-link{font-size:14px}
+ .swatches{gap:4px}
+ .turn-controls{gap:8px}
+ .turn-group{gap:4px}
+ .turn-group button{width:34px;height:34px}
+ .proof-options button{padding:10px 10px;font-size:13px}
+ .proof-options{gap:5px}
+ .checks label{font-size:13px}
+ .facts span{font-size:10.5px;letter-spacing:.035em}
+ .copy-list button{font-size:14px;grid-template-columns:36px auto max-content;padding-left:9px;padding-right:9px}
+}
+@media (max-width:354px){
+ :root{--side:16px}
+ .mast-dl{font-size:12px}
+ .hero-copy .button,.hero-copy .text-link{font-size:13px}
+ .hero-actions .button{padding-inline:11px}
+ .colourbar .swatches{gap:2px}
+ .colourbar strong{font-size:13px}
+ .three-labels{font-size:9px;letter-spacing:0}
+ .proof-options button{padding:10px 7px}
+ .proof-options{gap:4px}
+ .copy-list button{font-size:13px}
+ th,td{font-size:12px}
+}
+@media (prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ a,button{transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+}
+@media print{
+ :root{--side:9mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero,.lesson,.lesson.reverse,.proof-layout,.audit{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8mm;break-inside:avoid;padding:10mm 0}
+ .lesson.reverse .copy{grid-column:1;grid-row:1}
+ .lesson.reverse .diagram{grid-column:2;grid-row:1}
+ h1{font-size:40pt}h2,.proof h2,.audit h2{font-size:24pt}
+ h1 br{display:block}h1 em{margin:0}
+ .copy p,.audit p,.dek,.footer p{font-size:10pt}
+ .mast-dl,.hero-actions,.swatches,nav,.downloads,.proof-options,.checks,.button,.text-link,details,summary,.turn-group{display:none}
+ .facts{display:none}
+ .proof .copy p,.proof .copy h2,.proof .kicker,.proof .readout,.proof .readout strong,.proof .readout span,.proof h2 em,.proof figcaption{color:var(--pine)}
+ .proof{background:var(--sheet);color:var(--pine)}
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#cut">Skip to the first step</a>
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden;pointer-events:none"><defs>
+<path id="wing-a" fill-rule="evenodd" d="M0 0 -0.4 -5.63 1.29 -9.66 2.95 -13.68 2.01 -16.35 0.77 -19.93 -1.02 -23.68 -3.34 -27.55 -6.1 -32.18 -9.28 -37.33 -12.79 -42.61 -16.51 -48.39 -20.36 -54.79 -24.36 -61.69 -20.35 -55.84 -16.49 -50.31 -12.76 -44.99 -9.22 -39.99 -5.92 -35.68 -2.96 -31.68 -0.41 -27.75 1.8 -24.52 3.72 -21.94 5.19 -19.28 7.42 -25.19 9.48 -31.09 11.35 -37 8.7 -39.17 5.97 -41.99 3.05 -45.02 -0.06 -48.13 -3.29 -51.67 -6.65 -55.68 -10.16 -59.87 -13.83 -64.31 -17.72 -69.15 -21.92 -74.39 -17.73 -69.75 -13.81 -65.35 -10.1 -61.16 -6.53 -57.34 -3.07 -53.96 0.26 -50.74 3.46 -47.7 6.58 -45.2 9.62 -43.1 12.49 -40.99 14.18 -47.78 15.54 -54.57 16.54 -61.36 12.61 -63.16 8.66 -65.58 4.62 -68.09 0.47 -70.7 -3.8 -73.81 -8.25 -77.24 -12.91 -80.77 -17.83 -84.64 -23.06 -88.88 -28.6 -93.44 -23.19 -89.5 -18.03 -85.8 -13.09 -82.27 -8.39 -78.94 -3.89 -76.08 0.46 -73.44 4.69 -70.84 8.84 -68.71 12.93 -67.02 16.96 -65.27 17.42 -72.21 17.52 -79.15 17.28 -86.08 13.48 -87.38 9.59 -89.12 5.62 -91.04 1.59 -92.9 -2.53 -94.92 -6.78 -97.31 -11.12 -99.89 -15.51 -102.52 -19.95 -105.36 -24.43 -108.58 -20.11 -106.17 -15.75 -103.71 -11.41 -101.38 -7.16 -99.34 -2.97 -97.45 1.18 -95.54 5.25 -93.8 9.22 -92.45 13.12 -91.28 17 -89.99 16.29 -96.9 15.31 -103.81 14.09 -110.72 9.38 -111.88 4.6 -113.54 -0.16 -115.23 -4.87 -116.9 -9.56 -118.91 -14.18 -121.19 -18.66 -123.49 -22.97 -125.96 -27.05 -128.7 -30.84 -131.66 -27.01 -129.26 -22.96 -126.99 -18.72 -124.78 -14.32 -122.74 -9.82 -121.03 -5.25 -119.39 -0.59 -117.75 4.05 -116.48 8.67 -115.51 13.35 -114.4 12.07 -120.26 10.66 -126.11 9.14 -131.97 5.05 -132.75 0.93 -133.96 -3.09 -135.17 -6.99 -136.28 -10.82 -137.66 -14.52 -139.29 -18.08 -140.88 -21.49 -142.56 -24.7 -144.48 -27.71 -146.6 -24.62 -145.16 -21.4 -143.74 -18.04 -142.31 -14.55 -141.02 -10.96 -139.99 -7.28 -138.93 -3.49 -137.83 0.33 -137.06 4.16 -136.52 8.1 -135.77 6.44 -141.55 4.69 -147.34 2.86 -153.13 -0.06 -153.66 -3 -154.51 -5.88 -155.4 -8.66 -156.16 -11.4 -157.06 -14.08 -158.18 -16.67 -159.33 -19.17 -160.46 -21.57 -161.74 -23.85 -163.25 -21.54 -162.4 -19.17 -161.48 -16.72 -160.56 -14.21 -159.79 -11.65 -159.15 -9.03 -158.42 -6.35 -157.7 -3.67 -157.26 -0.99 -156.92 1.78 -156.41 0.09 -161.44 -1.67 -166.47 -3.49 -171.5 -5.84 -171.88 -8.24 -172.56 -10.56 -173.17 -12.8 -173.71 -15.02 -174.47 -17.18 -175.32 -19.25 -176.1 -21.24 -176.98 -23.13 -177.99 -24.9 -179.09 -23.1 -178.43 -21.22 -177.8 -19.29 -177.15 -17.28 -176.51 -15.24 -176.06 -13.15 -175.63 -11 -175.09 -8.85 -174.74 -6.72 -174.57 -4.51 -174.22 -5.79 -177.62 -7.11 -181.01 -8.46 -184.41 -9.97 -184.59 -11.55 -185.04 -13.06 -185.45 -14.5 -185.71 -15.93 -186.09 -17.32 -186.62 -18.65 -187.08 -19.92 -187.51 -21.13 -188.07 -22.23 -188.74 -21.05 -188.63 -19.85 -188.45 -18.64 -188.2 -17.39 -188.02 -16.14 -187.96 -14.87 -187.8 -13.55 -187.57 -12.27 -187.54 -11.02 -187.6 -9.68 -187.44 -10.3 -188.95 -10.92 -190.45 -11.55 -191.96 -12.18 -193.47 -12.81 -194.97 -13.45 -196.48 -14.09 -197.99 -14.74 -199.49 -15.22 -201 -18.22 -199.59 -19.43 -198.08 -20.43 -196.56 -21.04 -195.05 -22.31 -193.54 -23.2 -192.02 -23.72 -190.51 -24.67 -188.99 -25.28 -187.48 -25.81 -185.96 -25.83 -184.45 -25.94 -182.93 -26.41 -181.42 -26.52 -179.91 -26.76 -178.39 -26.56 -176.88 -27.14 -175.36 -27.19 -173.85 -27.73 -172.33 -28.07 -170.82 -28.46 -169.3 -29.14 -167.79 -29.37 -166.28 -29.13 -164.76 -29.25 -163.25 -29.77 -161.73 -29.66 -160.22 -29.94 -158.7 -30.16 -157.19 -30.2 -155.68 -30.5 -154.16 -31.29 -152.65 -31.69 -151.13 -32.01 -149.62 -32.84 -148.1 -33.44 -146.59 -33.49 -145.07 -33.8 -143.56 -34.3 -142.05 -34.25 -140.53 -34.08 -139.02 -34.33 -137.5 -34.9 -135.99 -35.14 -134.47 -35.28 -132.96 -35.87 -131.44 -36.51 -129.93 -37.45 -128.42 -37.58 -126.9 -37.68 -125.39 -37.8 -123.87 -37.61 -122.36 -36.01 -120.84 -36.67 -119.33 -36.74 -117.82 -36.96 -116.3 -36.65 -114.79 -36.73 -113.27 -36.68 -111.76 -37.24 -110.24 -37.17 -108.73 -36.46 -107.21 -36.16 -105.7 -35.79 -104.19 -35.5 -102.67 -34.69 -101.16 -34.23 -99.64 -33.67 -98.13 -33.35 -96.61 -32.88 -95.1 -32.67 -93.58 -32.18 -92.07 -32.07 -90.56 -32.22 -89.04 -31.75 -87.53 -31.52 -86.01 -30.94 -84.5 -30.66 -82.98 -30.63 -81.47 -30.12 -79.96 -28.01 -78.44 -28.8 -76.93 -28.95 -75.41 -28.88 -73.9 -28.71 -72.38 -28.87 -70.87 -29.17 -69.35 -29.47 -67.84 -29.07 -66.33 -28.24 -64.81 -28.66 -63.3 -28.61 -61.78 -27.18 -60.27 -27.89 -58.75 -27.53 -57.24 -27.96 -55.72 -27.93 -54.21 -28.32 -52.7 -29 -51.18 -28.68 -49.67 -28.5 -48.15 -28.5 -46.64 -28.16 -45.12 -28.02 -43.61 -27.48 -42.09 -27.11 -40.58 -26.53 -39.07 -26.4 -37.55 -26.02 -36.04 -25.08 -34.52 -25.63 -33.01 -25.48 -31.49 -24.62 -29.98 -24.18 -28.47 -23.58 -26.95 -23.16 -25.44 -22.29 -23.92 -21.55 -22.41 -20.69 -20.89 -19.73 -19.38 -19.02 -17.86 -17.39 -16.35 -17.19 -14.84 -16.41 -13.32 -15.23 -11.81 -14.48 -10.29 -13.16 -8.78 -11.66 -7.26 -10.33 -5.75 -8.76 -4.23 -6.7 -2.72 -4.07 -1.21ZM-0.41 -9.78 -0.81 -12.24 -1.55 -14.61 -2.56 -17.02 -3.82 -19.53 -5.34 -22.16 -7.09 -24.93 -5.34 -21.69 -3.87 -18.71 -2.67 -15.98 -1.72 -13.53 -0.99 -11.42ZM-4.84 -23.32 -5.93 -25.68 -7.15 -27.76 -8.46 -29.74 -9.84 -31.67 -11.3 -33.6 -12.83 -35.53 -11.28 -33 -9.81 -30.62 -8.43 -28.41 -7.14 -26.39 -5.95 -24.64ZM-11.61 -38.25 -13.88 -42.02 -16.22 -45.74 -18.61 -49.52 -21.05 -53.38 -23.53 -57.37 -26.07 -61.47 -23.53 -57.02 -21.05 -52.79 -18.61 -48.75 -16.21 -44.95 -13.87 -41.41ZM-9.35 -36.45 -11.68 -40.07 -14.14 -43.66 -16.67 -47.33 -19.27 -51.11 -21.91 -55.03 -24.61 -59.09 -21.91 -54.66 -19.27 -50.46 -16.67 -46.5 -14.14 -42.81 -11.69 -39.42ZM5.19 -22.75 4.13 -25.52 2.72 -28.02 1.07 -30.5 -0.8 -33.02 -2.84 -35.65 -5.06 -38.39 -2.92 -34.9 -0.97 -31.7 0.77 -28.81 2.33 -26.27 3.76 -24.18ZM-5.85 -42.93 -7.33 -45.47 -8.87 -47.77 -10.46 -49.99 -12.09 -52.18 -13.76 -54.39 -15.45 -56.61 -13.78 -53.89 -12.13 -51.3 -10.52 -48.86 -8.94 -46.59 -7.39 -44.56ZM7.02 -30.16 6.28 -31.86 5.34 -33.09 4.3 -34.12 3.19 -35.02 2.03 -35.88 0.84 -36.69 1.88 -35.01 2.89 -33.51 3.87 -32.17 4.85 -31.08 5.86 -30.32ZM6.28 -37.94 2.84 -42.09 -0.98 -46.45 -5.07 -51.2 -9.41 -56.37 -13.97 -62.01 -18.86 -68.14 -13.98 -61.63 -9.45 -55.67 -5.16 -50.25 -1.1 -45.44 2.7 -41.28ZM-22.69 -63.05 -23.14 -64.13 -23.58 -64.72 -24.03 -65.1 -23.58 -64.1 -23.13 -63.32ZM-24.24 -74.02 -25.31 -75.63 -26.38 -76.88 -27.45 -77.99 -26.33 -76.42 -25.25 -75.02ZM7.15 -49.22 5.12 -51.75 2.95 -53.82 0.69 -55.74 -1.63 -57.61 -3.99 -59.51 -6.4 -61.44 -4.05 -58.67 -1.76 -56.12 0.48 -53.78 2.69 -51.76 4.89 -50.14ZM7.33 -57.95 5.32 -60.02 3.23 -61.74 1.08 -63.34 -1.1 -64.88 -3.31 -66.44 -5.56 -68.01 -3.33 -65.79 -1.15 -63.73 0.98 -61.83 3.09 -60.17 5.2 -58.8ZM-5.3 -70.76 -8.94 -74.42 -12.73 -77.79 -16.71 -81.12 -20.87 -84.5 -25.23 -88 -29.78 -91.63 -25.09 -87.37 -20.67 -83.35 -16.51 -79.59 -12.6 -76.15 -8.88 -73.12ZM-5.5 -72.77 -8.56 -75.32 -11.71 -77.81 -14.96 -80.33 -18.34 -82.92 -21.85 -85.63 -25.49 -88.44 -21.79 -85.33 -18.26 -82.39 -14.88 -79.62 -11.64 -77.06 -8.52 -74.74ZM-23.37 -78.56 -24.17 -79.63 -24.94 -80.38 -25.69 -80.99 -24.88 -79.97 -24.1 -79.09ZM-26.08 -85.26 -27.22 -86.52 -28.31 -87.44 -29.37 -88.24 -28.21 -87.02 -27.11 -85.96ZM-27.83 -89.38 -28.65 -90.32 -29.39 -90.88 -30.1 -91.29 -29.28 -90.42 -28.51 -89.71ZM7.95 -73.42 3.69 -76.31 -0.71 -79.15 -5.27 -82.08 -10 -85.16 -14.92 -88.44 -20.05 -91.91 -14.84 -87.96 -9.88 -84.31 -5.16 -80.98 -0.64 -78 3.71 -75.42ZM-13.21 -93.36 -14.74 -94.76 -16.2 -95.8 -17.64 -96.68 -19.07 -97.45 -20.48 -98.16 -21.88 -98.81 -20.35 -97.55 -18.84 -96.39 -17.35 -95.32 -15.91 -94.4 -14.52 -93.69ZM5.55 -86.64 0.41 -89.25 -4.87 -91.95 -10.3 -94.85 -15.89 -97.98 -21.62 -101.37 -27.41 -105.01 -21.55 -101.04 -15.78 -97.41 -10.16 -94.11 -4.74 -91.18 0.49 -88.66ZM-4.78 -93.77 -8.76 -96.38 -12.76 -98.73 -16.78 -101.03 -20.82 -103.33 -24.87 -105.71 -28.91 -108.16 -24.75 -105.07 -20.59 -102.21 -16.48 -99.57 -12.45 -97.22 -8.54 -95.22ZM-26.27 -94.86 -27.12 -95.82 -27.85 -96.29 -28.55 -96.56 -27.71 -95.69 -26.93 -95.03ZM-31.84 -104.99 -32.53 -105.86 -33.11 -106.22 -33.64 -106.36 -32.98 -105.58 -32.36 -105.03ZM-32.4 -109.39 -32.96 -110.19 -33.43 -110.47 -33.88 -110.53 -33.34 -109.83 -32.83 -109.35ZM10.19 -96.94 5.01 -99.32 -0.24 -101.71 -5.56 -104.23 -10.93 -106.91 -16.32 -109.8 -21.65 -112.89 -16.26 -109.44 -10.82 -106.26 -5.41 -103.38 -0.09 -100.82 5.12 -98.63ZM-7.77 -107.99 -10.78 -110.06 -13.7 -111.78 -16.57 -113.36 -19.39 -114.88 -22.17 -116.38 -24.91 -117.88 -22.11 -115.74 -19.25 -113.74 -16.35 -111.89 -13.45 -110.24 -10.57 -108.86ZM-7.98 -112.95 -11.85 -115.29 -15.61 -117.32 -19.28 -119.27 -22.85 -121.22 -26.31 -123.21 -29.64 -125.27 -26.3 -122.62 -22.79 -120.16 -19.15 -117.87 -15.43 -115.84 -11.69 -114.12ZM-32.24 -124.42 -32.96 -125.37 -33.7 -125.91 -34.44 -126.27 -33.74 -125.39 -33.01 -124.69ZM-32.27 -128.28 -32.92 -129.16 -33.6 -129.65 -34.29 -129.99 -33.66 -129.17 -32.99 -128.52ZM7.76 -119.57 5.85 -120.9 4.06 -121.66 2.33 -122.15 0.65 -122.45 -1.01 -122.66 -2.65 -122.78 -0.86 -121.72 0.94 -120.8 2.72 -120.02 4.48 -119.46 6.18 -119.21ZM4.79 -123.66 2.09 -124.7 -0.53 -125.42 -3.09 -126.01 -5.63 -126.53 -8.14 -127.04 -10.64 -127.53 -8.08 -126.46 -5.5 -125.51 -2.9 -124.68 -0.3 -124.04 2.28 -123.63ZM-3.46 -130.53 -8.49 -132.48 -13.32 -134.37 -17.95 -136.32 -22.35 -138.38 -26.5 -140.59 -30.37 -142.95 -26.55 -140.25 -22.4 -137.76 -17.96 -135.5 -13.28 -133.49 -8.42 -131.79ZM-29.49 -139.5 -30.04 -140.26 -30.66 -140.6 -31.3 -140.78 -30.76 -140.09 -30.17 -139.58ZM-29.74 -143.34 -30.26 -144.09 -30.86 -144.42 -31.49 -144.58 -30.97 -143.89 -30.4 -143.4ZM3.43 -139.59 2.1 -140.19 0.86 -140.48 -0.35 -140.63 -1.53 -140.68 -2.7 -140.67 -3.86 -140.61 -2.61 -140.15 -1.36 -139.77 -0.11 -139.46 1.12 -139.28 2.31 -139.27ZM-1.82 -147.57 -3.58 -148.69 -5.22 -149.39 -6.81 -149.91 -8.35 -150.29 -9.86 -150.61 -11.36 -150.87 -9.79 -149.92 -8.19 -149.08 -6.57 -148.35 -4.95 -147.79 -3.35 -147.46ZM-17.9 -155.73 -19.72 -156.8 -21.49 -157.61 -23.22 -158.32 -24.91 -158.98 -26.57 -159.62 -28.2 -160.26 -26.63 -159.17 -24.99 -158.17 -23.3 -157.28 -21.54 -156.52 -19.74 -155.96ZM-2.17 -152.52 -6.54 -154.04 -10.71 -155.44 -14.7 -156.84 -18.52 -158.32 -22.16 -159.9 -25.61 -161.6 -22.19 -159.47 -18.52 -157.54 -14.64 -155.82 -10.58 -154.37 -6.39 -153.21ZM-26.82 -156.27 -27.39 -157.06 -28.01 -157.35 -28.67 -157.45 -28.11 -156.75 -27.51 -156.26ZM-26.48 -160.07 -26.78 -160.68 -27.14 -160.8 -27.52 -160.72 -27.22 -160.2 -26.88 -159.88ZM-0.72 -159.22 -3.05 -160.4 -5.18 -161.07 -7.21 -161.51 -9.19 -161.82 -11.14 -162.05 -13.06 -162.23 -11.01 -161.18 -8.91 -160.29 -6.79 -159.55 -4.68 -159.03 -2.61 -158.83ZM-10.56 -163.84 -11.89 -164.57 -13.17 -165.13 -14.42 -165.62 -15.65 -166.07 -16.85 -166.49 -18.04 -166.9 -16.83 -166.21 -15.6 -165.57 -14.35 -164.98 -13.09 -164.46 -11.81 -164.06ZM-7.68 -168.51 -9.88 -169.42 -11.97 -170.04 -13.99 -170.54 -15.96 -170.97 -17.89 -171.4 -19.8 -171.83 -17.86 -170.88 -15.86 -170.05 -13.82 -169.33 -11.74 -168.77 -9.67 -168.44ZM-13.68 -171.99 -15.72 -172.98 -17.66 -173.74 -19.53 -174.4 -21.34 -175.01 -23.1 -175.63 -24.81 -176.26 -23.12 -175.21 -21.35 -174.25 -19.5 -173.4 -17.58 -172.69 -15.63 -172.17ZM-25.72 -167.47 -26.1 -168.1 -26.52 -168.26 -26.97 -168.23 -26.59 -167.68 -26.18 -167.33ZM-25.94 -172.82 -26.14 -173.33 -26.38 -173.39 -26.65 -173.25 -26.45 -172.83 -26.22 -172.6ZM-8.38 -176.51 -10.35 -177.36 -12.16 -177.84 -13.91 -178.16 -15.61 -178.38 -17.28 -178.57 -18.94 -178.74 -17.23 -177.95 -15.46 -177.27 -13.65 -176.7 -11.83 -176.32 -10.04 -176.18ZM-10.73 -181.14 -11.63 -181.56 -12.47 -181.82 -13.28 -182.01 -14.07 -182.14 -14.86 -182.25 -15.63 -182.34 -14.82 -181.99 -13.99 -181.67 -13.16 -181.4 -12.32 -181.2 -11.5 -181.08ZM-18.3 -184.69 -19.35 -185.4 -20.35 -185.88 -21.32 -186.25 -22.27 -186.56 -23.19 -186.84 -24.1 -187.09 -23.27 -186.47 -22.37 -185.91 -21.41 -185.4 -20.4 -184.99 -19.36 -184.71ZM-13.29 -184.59 -14.75 -184.94 -16.16 -185.16 -17.54 -185.34 -18.9 -185.51 -20.24 -185.68 -21.56 -185.87 -20.25 -185.45 -18.9 -185.09 -17.51 -184.8 -16.09 -184.59 -14.68 -184.5ZM-13.1 -189.22 -14.55 -189.85 -15.87 -190.2 -17.14 -190.43 -18.37 -190.59 -19.58 -190.71 -20.78 -190.82 -19.63 -190.27 -18.39 -189.79 -17.09 -189.39 -15.74 -189.11 -14.38 -189ZM-15.31 -191.22 -15.92 -191.69 -16.46 -191.89 -16.99 -191.97 -17.52 -191.96 -18.04 -191.91 -18.58 -191.81 -18.06 -191.49 -17.52 -191.22 -16.96 -191.02 -16.39 -190.9 -15.83 -190.93ZM-13.32 -194.97 -14.18 -195.63 -14.87 -195.97 -15.49 -196.15 -16.07 -196.23 -16.64 -196.26 -17.22 -196.22 -16.65 -195.76 -16.02 -195.36 -15.33 -195.02 -14.61 -194.79 -13.91 -194.72ZM-16.56 -196.78 -17.04 -197.42 -17.46 -197.77 -17.86 -197.96 -18.27 -198.06 -18.7 -198.11 -19.15 -198.1 -18.96 -197.66 -18.64 -197.27 -18.23 -196.93 -17.72 -196.68 -17.15 -196.58Z"/>
+<path id="wing-b" fill-rule="evenodd" d="M0 0 4.72 -4.73 5.97 -7.85 7.21 -10.97 9.63 -13.86 12.82 -17.44 16.65 -21.38 20.95 -25.47 25.79 -29.96 31.21 -35.02 36.99 -40.44 43.02 -46.13 49.3 -52.25 55.77 -58.88 49.61 -52.9 43.55 -47.16 37.71 -41.77 32.25 -36.88 27.18 -32.39 22.44 -28.1 18.18 -24.18 14.57 -20.87 11.5 -17.98 8.84 -15.16 10.9 -20.67 12.83 -26.17 14.62 -31.68 17.82 -34 21.43 -36.94 25.35 -40.17 29.47 -43.46 33.86 -47.04 38.58 -51.12 43.53 -55.5 48.6 -60.06 53.79 -64.95 59.02 -70.3 54.02 -65.69 49 -61.2 44.07 -57 39.37 -53.22 34.88 -49.73 30.56 -46.34 26.49 -43.26 22.76 -40.73 19.29 -38.51 15.97 -36.26 17.85 -43.57 19.36 -50.89 20.48 -58.2 24.76 -60.48 29.26 -63.47 33.89 -66.66 38.63 -69.95 43.46 -73.79 48.3 -78.11 52.99 -82.58 57.39 -87.39 61.31 -92.7 64.54 -98.44 61.17 -93.48 57.27 -88.77 52.98 -84.25 48.4 -80.07 43.71 -76.41 38.99 -72.97 34.29 -69.65 29.71 -66.92 25.27 -64.67 20.93 -62.4 21.37 -69 21.48 -75.6 21.27 -82.19 25.23 -83.92 29.15 -86.2 33.02 -88.69 36.82 -91.15 40.51 -93.87 43.99 -97.02 47.23 -100.37 50.22 -103.83 52.86 -107.57 55.06 -111.7 52.58 -108.31 49.85 -104.98 46.84 -101.84 43.54 -99.05 40.04 -96.51 36.42 -94.01 32.68 -91.7 28.81 -89.88 24.89 -88.31 20.96 -86.65 20.35 -92.52 19.54 -98.39 18.53 -104.26 22.57 -105.68 26.43 -107.58 30.16 -109.6 33.77 -111.63 37.15 -114 40.26 -116.68 43.18 -119.45 45.84 -122.4 48.17 -125.65 50.16 -129.17 47.91 -126.18 45.4 -123.34 42.68 -120.61 39.7 -118.11 36.46 -115.95 33.05 -113.88 29.51 -111.88 25.75 -110.27 21.84 -108.97 17.88 -107.6 16.47 -114.1 14.88 -120.61 13.13 -127.12 16.73 -128.26 20.12 -129.84 23.4 -131.47 26.58 -133.12 29.51 -135.1 32.2 -137.33 34.72 -139.58 36.97 -142.04 38.85 -144.77 40.34 -147.72 38.53 -145.3 36.42 -143 34.1 -140.78 31.54 -138.7 28.69 -136.94 25.69 -135.28 22.59 -133.63 19.27 -132.31 15.78 -131.28 12.27 -130.16 10.67 -135.54 8.99 -140.92 7.23 -146.29 9.95 -147.05 12.47 -148.19 14.88 -149.41 17.26 -150.51 19.49 -151.74 21.47 -153.25 23.27 -154.83 24.94 -156.41 26.34 -158.15 27.37 -160.14 25.85 -158.82 24.24 -157.45 22.47 -156.12 20.46 -155 18.29 -154.01 16.08 -152.94 13.75 -151.94 11.22 -151.27 8.59 -150.71 5.98 -149.98 4.1 -155.35 2.14 -160.72 0.11 -166.09 2.19 -166.55 4.06 -167.34 5.83 -168.15 7.6 -168.82 9.22 -169.6 10.6 -170.6 11.85 -171.61 13.01 -172.6 13.93 -173.71 14.52 -175.01 13.35 -174.34 12.16 -173.58 10.89 -172.83 9.42 -172.22 7.8 -171.73 6.19 -171.13 4.51 -170.54 2.62 -170.23 0.66 -170.01 -1.25 -169.58 -2.8 -173.47 -4.39 -177.35 -6.03 -181.24 -4.73 -181.48 -3.6 -181.98 -2.53 -182.48 -1.43 -182.84 -0.43 -183.28 0.38 -183.88 1.11 -184.48 1.82 -185.03 2.35 -185.68 2.64 -186.48 1.79 -186.23 1 -185.9 0.19 -185.54 -0.76 -185.29 -1.8 -185.11 -2.78 -184.82 -3.79 -184.52 -4.96 -184.43 -6.17 -184.4 -7.3 -184.18 -8.12 -186.05 -8.95 -187.92 -9.78 -189.79 -10.63 -191.65 -11.49 -193.52 -12.37 -195.39 -13.25 -197.26 -14.15 -199.13 -15.22 -201 -12.28 -199.59 -9.88 -198.08 -7.96 -196.56 -5.71 -195.05 -3.8 -193.54 -1.85 -192.02 -0.68 -190.51 1.84 -188.99 4 -187.48 5.63 -185.96 7.85 -184.45 9.51 -182.93 11.42 -181.42 13.28 -179.91 15.57 -178.39 16.87 -176.88 18.76 -175.36 20.45 -173.85 21.58 -172.33 23.02 -170.82 24.43 -169.3 26.04 -167.79 27.56 -166.28 29.82 -164.76 31.22 -163.25 32.97 -161.73 34.53 -160.22 35.97 -158.7 37.42 -157.19 38.22 -155.68 39.02 -154.16 40.12 -152.65 40.76 -151.13 42.35 -149.62 43.55 -148.1 44.84 -146.59 46.11 -145.07 47.54 -143.56 49.09 -142.05 48.94 -140.53 50.45 -139.02 51.23 -137.5 51.86 -135.99 52.91 -134.47 53.54 -132.96 53.94 -131.44 54.82 -129.93 56.02 -128.42 57.45 -126.9 58.53 -125.39 59.25 -123.87 60.27 -122.36 61.09 -120.84 61.99 -119.33 62.5 -117.82 62.38 -116.3 63.87 -114.79 64.76 -113.27 65.41 -111.76 65.92 -110.24 66.1 -108.73 67.38 -107.21 67.04 -105.7 68.88 -104.19 69.85 -102.67 70.15 -101.16 70.78 -99.64 71.19 -98.13 70.58 -96.61 72.1 -95.1 71.49 -93.58 71.68 -92.07 72.1 -90.56 71.76 -89.04 72.5 -87.53 72.53 -86.01 73.37 -84.5 72.93 -82.98 72.88 -81.47 73.7 -79.96 73.35 -78.44 72.27 -76.93 71.98 -75.41 71.16 -73.9 70.17 -72.38 70.35 -70.87 69.72 -69.35 69.39 -67.84 69.11 -66.33 68.8 -64.81 68.57 -63.3 67.53 -61.78 66.72 -60.27 65.86 -58.75 64.76 -57.24 63.61 -55.72 62.79 -54.21 61.56 -52.7 60.66 -51.18 60.01 -49.67 59.25 -48.15 57.84 -46.64 56.86 -45.12 56.23 -43.61 55.05 -42.09 54.12 -40.58 51.92 -39.07 51.32 -37.55 50.15 -36.04 48.07 -34.52 46.46 -33.01 45.37 -31.49 43.64 -29.98 42.25 -28.47 40.73 -26.95 39.52 -25.44 37.68 -23.92 36.31 -22.41 34.55 -20.89 32.49 -19.38 30.55 -17.86 28.05 -16.35 25.9 -14.84 23.73 -13.32 21.33 -11.81 19.19 -10.29 16.86 -8.78 14.89 -7.26 12.38 -5.75 9.67 -4.23 6.98 -2.72 3.54 -1.21ZM7.99 -9.87 11.67 -14.35 15.95 -18.79 20.87 -23.47 26.39 -28.47 32.45 -33.88 38.95 -39.7 31.98 -33.12 25.51 -27.12 19.72 -21.68 14.78 -16.91 10.83 -12.89ZM20.81 -23.8 22.97 -26.09 24.96 -28.06 26.91 -29.9 28.84 -31.66 30.77 -33.41 32.72 -35.13 30.43 -32.83 28.21 -30.66 26.1 -28.6 24.12 -26.71 22.31 -25.05ZM9.98 -13.84 16.1 -20.37 23.88 -27.77 33.08 -36.2 43.34 -45.71 54.3 -56.36 65.34 -68.18 54.15 -56.03 42.99 -45.06 32.56 -35.3 23.29 -26.78 15.65 -19.58ZM15.99 -24.31 18.29 -26.69 20.56 -28.79 22.88 -30.81 25.28 -32.83 27.78 -34.9 30.37 -37.02 27.47 -34.31 24.74 -31.78 22.19 -29.45 19.85 -27.35 17.75 -25.57ZM18.26 -28.33 19.98 -30.02 21.67 -31.52 23.38 -32.96 25.12 -34.38 26.9 -35.82 28.73 -37.28 26.72 -35.44 24.79 -33.7 22.96 -32.08 21.24 -30.6 19.66 -29.31ZM26.74 -38.36 32.87 -43.77 39.35 -49.39 46.21 -55.43 53.33 -61.96 60.54 -69.04 67.43 -76.71 60.43 -68.66 53.06 -61.21 45.77 -54.37 38.85 -48.21 32.45 -42.81ZM65.92 -75.49 66.66 -76.58 67.35 -77.37 68.01 -78.05 67.29 -77.01 66.58 -76.09ZM19.15 -42.47 23.95 -46.5 28.92 -50.26 34.12 -54.1 39.56 -58.16 45.24 -62.54 51.08 -67.25 44.94 -61.51 38.99 -56.31 33.36 -51.67 28.14 -47.69 23.37 -44.5ZM40.29 -60.89 42.09 -62.99 43.75 -64.6 45.36 -66 46.94 -67.25 48.51 -68.42 50.05 -69.53 48.32 -67.59 46.6 -65.8 44.9 -64.14 43.26 -62.68 41.7 -61.51ZM35.31 -62.04 39.62 -65.52 43.97 -69 48.34 -72.63 52.69 -76.43 56.93 -80.45 60.95 -84.69 56.9 -80.05 52.61 -75.73 48.2 -71.72 43.79 -68.05 39.47 -64.78ZM67.66 -82.95 68.13 -83.89 68.59 -84.45 69.05 -84.85 68.59 -83.98 68.12 -83.27ZM67.17 -89.2 67.98 -90.9 68.81 -92.15 69.64 -93.22 68.9 -91.58 68.08 -90.15ZM27.86 -69.11 29.9 -70.98 31.93 -72.42 33.95 -73.68 35.97 -74.84 37.99 -75.97 40.02 -77.06 37.94 -75.18 35.87 -73.46 33.81 -71.9 31.78 -70.58 29.79 -69.57ZM33.84 -76.8 35.92 -78.63 37.99 -80.14 40.05 -81.53 42.1 -82.86 44.14 -84.18 46.16 -85.49 44.15 -83.56 42.11 -81.77 40.04 -80.13 37.97 -78.69 35.89 -77.52ZM25.47 -74.99 28.33 -77.28 31.19 -79.27 34.05 -81.16 36.9 -83.04 39.72 -84.96 42.51 -86.93 39.75 -84.29 36.93 -81.86 34.06 -79.63 31.18 -77.67 28.31 -76.05ZM35.24 -86.46 40.04 -90.55 44.62 -94.59 48.87 -98.81 52.69 -103.28 55.97 -108.08 58.64 -113.21 56.19 -107.53 53.01 -102.26 49.19 -97.43 44.87 -93.11 40.17 -89.38ZM64.42 -105.22 64.52 -106.27 64.81 -106.85 65.16 -107.24 65.05 -106.26 64.83 -105.5ZM61.17 -110.01 61.43 -111.48 61.85 -112.55 62.33 -113.46 62.09 -112.03 61.74 -110.8ZM59.16 -112.52 59.52 -114.17 60.02 -115.44 60.57 -116.58 60.26 -114.97 59.82 -113.54ZM30.92 -93.84 35.19 -97.26 39.33 -100.39 43.27 -103.55 46.95 -106.84 50.29 -110.36 53.26 -114.14 50.58 -109.61 47.4 -105.45 43.79 -101.66 39.79 -98.36 35.48 -95.64ZM33.41 -99.19 35.67 -100.79 37.9 -102.27 40.08 -103.76 42.2 -105.28 44.25 -106.85 46.21 -108.49 44.34 -106.57 42.35 -104.77 40.25 -103.1 38.07 -101.58 35.79 -100.24ZM26.83 -98.62 29.65 -100.6 32.43 -102.42 35.15 -104.22 37.79 -106.05 40.32 -107.94 42.75 -109.91 40.45 -107.54 37.99 -105.32 35.39 -103.27 32.66 -101.42 29.8 -99.82ZM36.43 -109.6 39.21 -111.86 41.91 -114.01 44.48 -116.21 46.89 -118.49 49.13 -120.91 51.17 -123.47 49.29 -120.57 47.17 -117.86 44.82 -115.36 42.25 -113.1 39.46 -111.14ZM56.75 -120.78 56.87 -121.74 57.15 -122.37 57.5 -122.87 57.37 -121.97 57.15 -121.2ZM54.46 -124.78 54.52 -125.52 54.75 -125.91 55.05 -126.17 54.97 -125.5 54.81 -124.97ZM52.96 -127.37 53.12 -128.34 53.47 -128.96 53.89 -129.44 53.71 -128.53 53.44 -127.77ZM18.3 -112.74 22.05 -115.02 25.76 -116.96 29.38 -118.85 32.88 -120.76 36.22 -122.78 39.39 -124.92 36.54 -121.99 33.39 -119.34 29.99 -116.99 26.34 -115.02 22.45 -113.5ZM18.84 -117.07 20.63 -118.3 22.49 -119.22 24.35 -120.03 26.21 -120.76 28.06 -121.47 29.9 -122.17 28.26 -120.91 26.54 -119.77 24.74 -118.75 22.87 -117.9 20.92 -117.28ZM24.11 -125.15 27.65 -127.58 31.12 -129.78 34.44 -132 37.56 -134.31 40.43 -136.78 43.02 -139.42 40.78 -136.13 38.13 -133.15 35.13 -130.47 31.78 -128.17 28.12 -126.32ZM48.41 -132.39 48.6 -133.38 49.02 -133.95 49.53 -134.35 49.32 -133.43 48.99 -132.7ZM45.25 -138.6 45.32 -139.46 45.66 -139.87 46.11 -140.08 46 -139.3 45.77 -138.72ZM42.76 -142.13 42.79 -142.94 43.09 -143.29 43.52 -143.43 43.46 -142.7 43.26 -142.18ZM18.6 -135.4 20.28 -136.93 22.09 -137.99 23.94 -138.86 25.81 -139.61 27.67 -140.33 29.52 -141.01 28.05 -139.51 26.45 -138.17 24.73 -137 22.87 -136.06 20.85 -135.44ZM27.89 -144.67 29.02 -145.87 30.19 -146.92 31.34 -147.91 32.47 -148.87 33.54 -149.84 34.57 -150.82 33.75 -149.53 32.81 -148.32 31.77 -147.19 30.61 -146.18 29.33 -145.3ZM15.57 -140.94 18.34 -142.52 21.09 -143.91 23.75 -145.28 26.29 -146.69 28.68 -148.19 30.89 -149.78 28.96 -147.7 26.75 -145.82 24.3 -144.14 21.62 -142.71 18.72 -141.59ZM25.35 -152 25.87 -153.29 26.52 -154.28 27.22 -155.13 27.94 -155.9 28.65 -156.63 29.35 -157.33 29 -156.15 28.53 -155.04 27.96 -154.02 27.27 -153.12 26.42 -152.39ZM6.88 -154.22 7.71 -155.15 8.7 -155.62 9.77 -155.87 10.89 -155.98 12.05 -156.01 13.25 -155.97 12.41 -155.26 11.5 -154.65 10.52 -154.16 9.45 -153.85 8.26 -153.79ZM15.11 -161.2 16.06 -162.1 17.02 -162.88 17.97 -163.62 18.88 -164.33 19.75 -165.05 20.56 -165.78 19.92 -164.83 19.17 -163.94 18.33 -163.11 17.38 -162.34 16.32 -161.68ZM10.83 -164.6 12.46 -165.72 14.05 -166.72 15.54 -167.7 16.92 -168.69 18.14 -169.73 19.19 -170.82 18.39 -169.46 17.33 -168.2 16.05 -167.04 14.54 -166.02 12.81 -165.17ZM21.47 -169.39 21.29 -170 21.5 -170.21 21.87 -170.26 21.99 -169.71 21.94 -169.34ZM18.73 -172.49 18.5 -173.03 18.68 -173.17 19.03 -173.14 19.19 -172.67 19.17 -172.38ZM0.84 -171.87 1.39 -172.86 2.14 -173.37 2.99 -173.66 3.91 -173.8 4.87 -173.86 5.89 -173.85 5.37 -173.1 4.73 -172.46 3.99 -171.92 3.12 -171.57 2.1 -171.47ZM3.28 -174.92 3.65 -175.31 4.12 -175.54 4.63 -175.69 5.17 -175.78 5.73 -175.85 6.3 -175.89 5.92 -175.58 5.51 -175.3 5.05 -175.07 4.54 -174.9 3.96 -174.82ZM-2.02 -178.84 -0.66 -179.75 0.66 -180.52 1.89 -181.25 3.03 -181.97 4.04 -182.69 4.92 -183.44 4.29 -182.42 3.45 -181.47 2.39 -180.6 1.13 -179.84 -0.34 -179.22ZM-0.65 -181.24 0.53 -181.76 1.73 -182.17 2.9 -182.56 4 -182.95 5.03 -183.36 5.96 -183.82 5.26 -183.13 4.4 -182.53 3.37 -182 2.2 -181.59 0.86 -181.3ZM-6.63 -186.91 -6.01 -187.7 -5.22 -188.06 -4.32 -188.23 -3.35 -188.29 -2.35 -188.29 -1.31 -188.26 -1.75 -187.61 -2.36 -187.08 -3.13 -186.65 -4.08 -186.41 -5.22 -186.41ZM-8.19 -192.81 -8.26 -193.19 -8.19 -193.39 -8.05 -193.5 -7.87 -193.55 -7.65 -193.57 -7.41 -193.54 -7.39 -193.27 -7.42 -193.03 -7.49 -192.84 -7.62 -192.7 -7.84 -192.66ZM-11.11 -194.94 -10.89 -195.35 -10.59 -195.58 -10.26 -195.72 -9.89 -195.81 -9.51 -195.87 -9.12 -195.9 -9.24 -195.58 -9.44 -195.29 -9.71 -195.05 -10.07 -194.88 -10.52 -194.81ZM-10.58 -196.73 -10.83 -197.25 -10.88 -197.53 -10.82 -197.68 -10.68 -197.75 -10.5 -197.78 -10.26 -197.76 -10.04 -197.41 -9.91 -197.09 -9.86 -196.81 -9.93 -196.62 -10.13 -196.55Z"/>
+<path id="stalk" fill-rule="evenodd" d="M-21 28Q-7 10 -2 -3L6 -17Q4 -7 1 2Q-5 19 -16 33L-19 32Z"/>
+<path id="corolla" fill-rule="evenodd" d="M18.4 -7.62C25.98 -13.7 31.98 -6 30.48 0.45C29.98 5.4 27.98 11.6 18.4 7.62C27.94 8.57 26.71 18.22 21.1 21.73C17.24 24.88 11.46 27.86 7.62 18.4C13.7 25.6 6 31.51 -0.45 30.03C-5.4 29.54 -11.6 27.57 -7.62 18.4C-8.58 27.96 -18.25 26.73 -21.75 21.12C-24.9 17.26 -27.88 11.48 -18.4 7.62C-26.08 13.7 -32.1 6 -30.59 -0.45C-30.09 -5.4 -28.09 -11.6 -18.4 -7.62C-28.44 -9.06 -27.32 -18.83 -21.68 -22.31C-17.82 -25.45 -11.99 -28.39 -7.62 -18.4C-13.7 -25.24 -6 -31.06 0.45 -29.61C5.4 -29.12 11.6 -27.18 7.62 -18.4C9.17 -28.54 18.97 -27.45 22.44 -21.8C25.58 -17.94 28.51 -12.11 18.4 -7.62ZM15.8 0Q24.98 -4.1 24.98 -0.1Q24.28 2.9 16 0.6ZM11.17 11.17Q20.45 14.65 17.62 17.48Q15.01 19.11 10.89 11.74ZM0 15.8Q4.1 24.61 0.1 24.61Q-2.9 23.93 -0.6 16ZM-11.17 11.17Q-14.67 20.47 -17.5 17.64Q-19.13 15.03 -11.74 10.89ZM-15.8 0Q-25.08 4.1 -25.08 0.1Q-24.38 -2.9 -16 -0.6ZM-11.17 -11.17Q-20.93 -15.13 -18.1 -17.96Q-15.47 -19.57 -10.89 -11.74ZM-0 -15.8Q-4.1 -24.27 -0.1 -24.27Q2.9 -23.59 0.6 -16ZM11.17 -11.17Q15.23 -21.03 18.06 -18.2Q19.67 -15.57 11.74 -10.89Z"/>
+<path id="button" fill-rule="evenodd" d="M13.3 0 12.39 4.25 10.05 7.82 6.79 10.4 2.92 11.52 -1.04 12.51 -5.31 12.1 -9.01 9.79 -11.22 6.07 -11.81 1.97 -11.8 -1.97 -11.14 -6.03 -8.44 -9.17 -5.18 -11.81 -1.09 -13.14 3.03 -11.95 6.46 -9.89 9.48 -7.38 12.22 -4.2ZM3.49 0 3.25 1.11 2.66 2.07 1.92 2.94 0.9 3.54 -0.3 3.57 -1.4 3.2 -2.39 2.6 -2.93 1.59 -3.34 0.56 -3.64 -0.61 -3.22 -1.74 -2.51 -2.73 -1.41 -3.2 -0.28 -3.42 0.82 -3.24 1.95 -2.98 2.94 -2.29 3.47 -1.19ZM8.53 0.51 8.45 0.9 8.3 1.29 8 1.6 7.61 1.79 7.17 1.82 6.75 1.71 6.41 1.44 6.14 1.12 5.99 0.72 5.93 0.29 6.11 -0.12 6.42 -0.42 6.79 -0.61 7.18 -0.72 7.61 -0.79 8.04 -0.64 8.38 -0.33 8.55 0.08ZM4.56 6.56 4.49 7 4.23 7.35 3.91 7.64 3.5 7.74 3.09 7.89 2.65 7.8 2.26 7.57 2.01 7.2 1.96 6.77 1.93 6.35 2.06 5.95 2.31 5.61 2.64 5.3 3.09 5.24 3.52 5.3 3.87 5.54 4.22 5.78 4.41 6.15ZM-2.78 6.05 -2.87 6.46 -3.05 6.84 -3.32 7.21 -3.75 7.34 -4.19 7.36 -4.57 7.16 -4.92 6.96 -5.27 6.69 -5.45 6.28 -5.39 5.84 -5.24 5.43 -4.94 5.13 -4.58 4.93 -4.19 4.81 -3.76 4.78 -3.35 4.94 -3.05 5.25 -2.84 5.63ZM-5.94 -0.51 -6.04 -0.09 -6.24 0.29 -6.58 0.55 -6.97 0.71 -7.39 0.83 -7.84 0.76 -8.22 0.5 -8.43 0.11 -8.56 -0.3 -8.57 -0.72 -8.45 -1.13 -8.18 -1.47 -7.83 -1.74 -7.39 -1.79 -6.97 -1.72 -6.61 -1.53 -6.25 -1.31 -6.03 -0.93ZM-1.9 -6.56 -1.94 -6.13 -2.12 -5.73 -2.46 -5.44 -2.87 -5.28 -3.3 -5.34 -3.69 -5.45 -4.09 -5.61 -4.4 -5.92 -4.53 -6.34 -4.55 -6.78 -4.34 -7.17 -4.03 -7.46 -3.7 -7.7 -3.31 -7.87 -2.87 -7.84 -2.48 -7.65 -2.18 -7.35 -1.97 -6.98ZM5.4 -6.05 5.31 -5.64 5.1 -5.27 4.78 -5 4.4 -4.81 3.97 -4.7 3.54 -4.83 3.19 -5.09 2.98 -5.46 2.82 -5.84 2.84 -6.26 2.91 -6.68 3.13 -7.07 3.56 -7.23 3.98 -7.31 4.39 -7.24 4.78 -7.11 5.14 -6.87 5.41 -6.5Z"/>
+<path id="pip" fill-rule="evenodd" d="M-12 .1C-6 -2.3 7 -8.7 10 -3.9Q16 2.4 7.5 4.5Q1.2 5 -12 .1ZM-4 0Q8 -3.5 8.8 -.5Q9 .9 6 1.1Q-2 .8 -4 0Z"/>
+<path id="pin" fill-rule="evenodd" d="M2.17 0 2.01 0.69 1.65 1.28 1.19 1.82 0.55 2.19 -0.18 2.21 -0.87 1.98 -1.48 1.61 -1.82 0.98 -2.07 0.35 -2.25 -0.38 -2 -1.08 -1.56 -1.69 -0.87 -1.99 -0.18 -2.12 0.51 -2.01 1.21 -1.85 1.82 -1.42 2.15 -0.74Z"/>
+<g id="first">
+<use xlink:href="#wing-a" fill="var(--ink1)"/>
+<use xlink:href="#wing-b" fill="var(--ink2)"/>
+<use xlink:href="#stalk" fill="var(--ink1)"/>
+</g>
+<g id="second">
+<use xlink:href="#wing-a" fill="var(--ink3)"/>
+<use xlink:href="#wing-b" fill="var(--ink4)"/>
+<use xlink:href="#stalk" fill="var(--ink3)"/>
+</g>
+<g id="spoke-a">
+<use xlink:href="#first" transform="rotate(70) translate(15 -20) scale(0.81)"/>
+<use xlink:href="#pip" fill="var(--ink6)" transform="translate(41 -41) rotate(-45) scale(0.87 0.87)"/>
+<use xlink:href="#pin" fill="var(--ink5)" transform="translate(51.8 -50.8) rotate(0) scale(0.88 0.88)"/>
+</g>
+<g id="rosette-a">
+<use xlink:href="#spoke-a" transform="rotate(0)"/>
+<use xlink:href="#spoke-a" transform="rotate(90)"/>
+<use xlink:href="#spoke-a" transform="rotate(180)"/>
+<use xlink:href="#spoke-a" transform="rotate(270)"/>
+<g transform="scale(1)">
+<use xlink:href="#corolla" fill="var(--ink5)"/>
+<use xlink:href="#button" fill="var(--ink6)"/>
+</g>
+</g>
+<g id="spoke-b">
+<use xlink:href="#second" transform="rotate(40) translate(11 -21) scale(0.64)"/>
+<use xlink:href="#pip" fill="var(--ink5)" transform="translate(71 16) rotate(12) scale(1.14 1.14)"/>
+<use xlink:href="#pip" fill="var(--ink6)" transform="translate(65 2) rotate(-1) scale(0.68 0.68)"/>
+<use xlink:href="#pip" fill="var(--ink6)" transform="translate(62 27) rotate(24) scale(0.7 0.7)"/>
+<use xlink:href="#pin" fill="var(--ink5)" transform="translate(91 20) rotate(0) scale(1.18 1.18)"/>
+</g>
+<g id="rosette-b">
+<use xlink:href="#spoke-b" transform="rotate(0)"/>
+<use xlink:href="#spoke-b" transform="rotate(90)"/>
+<use xlink:href="#spoke-b" transform="rotate(180)"/>
+<use xlink:href="#spoke-b" transform="rotate(270)"/>
+<g transform="scale(0.87)">
+<use xlink:href="#corolla" fill="var(--ink5)"/>
+<use xlink:href="#button" fill="var(--ink6)"/>
+</g>
+</g>
+<clipPath id="trim">
+<rect width="320" height="320"/>
+</clipPath>
+<g id="plain-print"><path fill="var(--ink1)" fill-rule="evenodd" d="M0 -0 -6.7 -2.75 -10.03 -5.51 -12.62 -8.26 -14.81 -11.01 -16.73 -13.77 -18.44 -16.52 -19.98 -19.27 -21.37 -22.03 -22.63 -24.78 -23.75 -27.53 -24.74 -30.29 -25.6 -33.04 -26.33 -35.79 -26.94 -38.55 -27.43 -41.3 -27.82 -44.05 -28.1 -46.81 -28.29 -49.56 -28.42 -52.32 -28.5 -55.07 -28.55 -57.82 -28.58 -60.58 -28.63 -63.33 -28.71 -66.08 -28.83 -68.84 -29.01 -71.59 -29.27 -74.34 -29.6 -77.1 -30.01 -79.85 -30.5 -82.6 -31.06 -85.36 -31.69 -88.11 -32.36 -90.86 -33.06 -93.62 -33.77 -96.37 -34.47 -99.12 -35.13 -101.88 -35.74 -104.63 -36.28 -107.38 -36.73 -110.14 -37.07 -112.89 -37.29 -115.64 -37.4 -118.4 -37.37 -121.15 -37.23 -123.9 -36.97 -126.66 -36.6 -129.41 -36.14 -132.16 -35.6 -134.92 -35 -137.67 -34.36 -140.42 -33.7 -143.18 -33.03 -145.93 -32.36 -148.68 -31.72 -151.44 -31.11 -154.19 -30.54 -156.95 -30 -159.7 -29.51 -162.45 -29.04 -165.21 -28.61 -167.96 -28.18 -170.71 -27.76 -173.47 -27.31 -176.22 -26.83 -178.97 -26.29 -181.73 -25.66 -184.48 -24.92 -187.23 -24.03 -189.99 -22.93 -192.74 -21.53 -195.49 -19.58 -198.25 -15.22 -201 -14.2 -200.6 -9.54 -197.77 -5.56 -194.95 -1.8 -192.12 1.82 -189.3 5.36 -186.47 8.82 -183.65 12.21 -180.82 15.52 -178 18.74 -175.17 21.88 -172.34 24.92 -169.52 27.84 -166.69 30.65 -163.87 33.33 -161.04 35.88 -158.22 38.31 -155.39 40.62 -152.57 42.8 -149.74 44.88 -146.92 46.86 -144.09 48.75 -141.27 50.56 -138.44 52.32 -135.62 54.02 -132.79 55.67 -129.96 57.29 -127.14 58.88 -124.31 60.43 -121.49 61.95 -118.66 63.43 -115.84 64.85 -113.01 66.21 -110.19 67.49 -107.36 68.67 -104.54 69.75 -101.71 70.69 -98.89 71.49 -96.06 72.12 -93.24 72.59 -90.41 72.87 -87.59 72.97 -84.76 72.88 -81.93 72.61 -79.11 72.14 -76.28 71.5 -73.46 70.69 -70.63 69.72 -67.81 68.6 -64.98 67.33 -62.16 65.94 -59.33 64.42 -56.51 62.78 -53.68 61.02 -50.86 59.15 -48.03 57.17 -45.21 55.06 -42.38 52.82 -39.55 50.44 -36.73 47.91 -33.9 45.22 -31.08 42.37 -28.25 39.33 -25.43 36.11 -22.6 32.69 -19.78 29.06 -16.95 25.22 -14.13 21.13 -11.3 16.78 -8.48 12.1 -5.65 6.9 -2.83 0 -0Z"/><path fill="var(--ink1)" fill-rule="evenodd" d="M-21 28Q-7 10 -2 -3L6 -17Q4 -7 1 2Q-5 19 -16 33L-19 32Z"/></g><g id="rib-print"><path fill="var(--ink1)" fill-rule="evenodd" d="M-1.35 -0.2 -1.56 -2.91 -0.4 -5.63 0.74 -8.34 1.87 -11.06 2.99 -13.77 4.08 -16.48 5.16 -19.2 6.2 -21.91 7.21 -24.62 8.19 -27.34 9.13 -30.05 10.03 -32.76 10.89 -35.48 11.7 -38.19 12.47 -40.9 13.18 -43.62 13.85 -46.33 14.46 -49.04 15.02 -51.76 15.52 -54.47 15.96 -57.18 16.35 -59.9 16.69 -62.61 16.96 -65.33 17.18 -68.04 17.35 -70.75 17.46 -73.47 17.52 -76.18 17.52 -78.89 17.47 -81.61 17.37 -84.32 17.22 -87.03 17.02 -89.75 16.78 -92.46 16.49 -95.17 16.16 -97.89 15.79 -100.6 15.38 -103.31 14.94 -106.03 14.46 -108.74 13.94 -111.45 13.4 -114.17 12.82 -116.88 12.22 -119.6 11.59 -122.31 10.93 -125.02 10.25 -127.74 9.54 -130.45 8.82 -133.16 8.07 -135.88 7.3 -138.59 6.51 -141.3 5.7 -144.02 4.88 -146.73 4.03 -149.44 3.17 -152.16 2.29 -154.87 1.39 -157.58 0.48 -160.3 -0.46 -163.01 -1.41 -165.72 -2.38 -168.44 -3.37 -171.15 -4.37 -173.87 -5.4 -176.58 -6.44 -179.29 -7.5 -182.01 -8.58 -184.72 -9.68 -187.43 -10.79 -190.15 -11.92 -192.86 -13.07 -195.57 -14.22 -198.29 -15.22 -201 -17.37 -200.2 -19.87 -197.9 -21.46 -195.6 -22.67 -193.3 -23.65 -191 -24.47 -188.7 -25.16 -186.4 -25.75 -184.1 -26.27 -181.81 -26.73 -179.51 -27.14 -177.21 -27.53 -174.91 -27.89 -172.61 -28.24 -170.31 -28.6 -168.01 -28.96 -165.71 -29.34 -163.42 -29.74 -161.12 -30.17 -158.82 -30.62 -156.52 -31.1 -154.22 -31.61 -151.92 -32.14 -149.62 -32.69 -147.32 -33.25 -145.02 -33.81 -142.73 -34.36 -140.43 -34.9 -138.13 -35.41 -135.83 -35.88 -133.53 -36.3 -131.23 -36.67 -128.93 -36.97 -126.63 -37.19 -124.34 -37.34 -122.04 -37.4 -119.74 -37.37 -117.44 -37.26 -115.14 -37.06 -112.84 -36.79 -110.54 -36.43 -108.24 -36.01 -105.95 -35.53 -103.65 -35.01 -101.35 -34.45 -99.05 -33.87 -96.75 -33.27 -94.45 -32.68 -92.15 -32.11 -89.85 -31.56 -87.56 -31.04 -85.26 -30.57 -82.96 -30.15 -80.66 -29.78 -78.36 -29.46 -76.06 -29.21 -73.76 -29 -71.46 -28.85 -69.16 -28.74 -66.87 -28.66 -64.57 -28.61 -62.27 -28.58 -59.97 -28.55 -57.67 -28.51 -55.37 -28.45 -53.07 -28.36 -50.77 -28.23 -48.48 -28.04 -46.18 -27.79 -43.88 -27.48 -41.58 -27.08 -39.28 -26.61 -36.98 -26.05 -34.68 -25.41 -32.38 -24.67 -30.09 -23.84 -27.79 -22.93 -25.49 -21.92 -23.19 -20.81 -20.89 -19.61 -18.59 -18.3 -16.29 -16.87 -13.99 -15.31 -11.69 -13.57 -9.4 -11.59 -7.1 -9.27 -4.8 -6.33 -2.5 -1.35 -0.2Z"/><path fill="var(--ink2)" fill-rule="evenodd" d="M0.83 -0.2 3.98 -2.91 5.08 -5.63 6.17 -8.34 7.24 -11.06 8.3 -13.77 9.34 -16.48 10.36 -19.2 11.34 -21.91 12.3 -24.62 13.22 -27.34 14.1 -30.05 14.95 -32.76 15.75 -35.48 16.5 -38.19 17.21 -40.9 17.86 -43.62 18.47 -46.33 19.02 -49.04 19.52 -51.76 19.96 -54.47 20.35 -57.18 20.68 -59.9 20.95 -62.61 21.16 -65.33 21.32 -68.04 21.43 -70.75 21.48 -73.47 21.47 -76.18 21.41 -78.89 21.3 -81.61 21.14 -84.32 20.92 -87.03 20.66 -89.75 20.36 -92.46 20.01 -95.17 19.61 -97.89 19.18 -100.6 18.7 -103.31 18.19 -106.03 17.65 -108.74 17.06 -111.45 16.45 -114.17 15.81 -116.88 15.14 -119.6 14.44 -122.31 13.71 -125.02 12.96 -127.74 12.18 -130.45 11.39 -133.16 10.57 -135.88 9.73 -138.59 8.87 -141.3 7.99 -144.02 7.09 -146.73 6.17 -149.44 5.23 -152.16 4.27 -154.87 3.3 -157.58 2.3 -160.3 1.29 -163.01 0.26 -165.72 -0.8 -168.44 -1.87 -171.15 -2.96 -173.87 -4.07 -176.58 -5.21 -179.29 -6.36 -182.01 -7.53 -184.72 -8.73 -187.43 -9.95 -190.15 -11.19 -192.86 -12.45 -195.57 -13.74 -198.29 -15.22 -201 -13.43 -200.2 -9.73 -197.9 -6.45 -195.6 -3.35 -193.3 -0.35 -191 2.58 -188.7 5.44 -186.4 8.26 -184.1 11.03 -181.81 13.75 -179.51 16.42 -177.21 19.04 -174.91 21.59 -172.61 24.08 -170.31 26.49 -168.01 28.83 -165.71 31.09 -163.42 33.26 -161.12 35.35 -158.82 37.36 -156.52 39.28 -154.22 41.13 -151.92 42.89 -149.62 44.59 -147.32 46.22 -145.02 47.78 -142.73 49.3 -140.43 50.76 -138.13 52.19 -135.83 53.57 -133.53 54.93 -131.23 56.27 -128.93 57.58 -126.63 58.87 -124.34 60.13 -122.04 61.38 -119.74 62.6 -117.44 63.78 -115.14 64.93 -112.84 66.04 -110.54 67.1 -108.24 68.1 -105.95 69.02 -103.65 69.87 -101.35 70.64 -99.05 71.3 -96.75 71.87 -94.45 72.32 -92.15 72.66 -89.85 72.88 -87.56 72.97 -85.26 72.94 -82.96 72.78 -80.66 72.5 -78.36 72.1 -76.06 71.58 -73.76 70.95 -71.46 70.2 -69.16 69.36 -66.87 68.42 -64.57 67.38 -62.27 66.26 -59.97 65.06 -57.67 63.77 -55.37 62.41 -53.07 60.97 -50.77 59.46 -48.48 57.86 -46.18 56.19 -43.88 54.43 -41.58 52.59 -39.28 50.65 -36.98 48.62 -34.68 46.48 -32.38 44.24 -30.09 41.88 -27.79 39.4 -25.49 36.8 -23.19 34.06 -20.89 31.2 -18.59 28.19 -16.29 25.03 -13.99 21.72 -11.69 18.23 -9.4 14.54 -7.1 10.6 -4.8 6.25 -2.5 0.83 -0.2Z"/><path fill="var(--ink1)" fill-rule="evenodd" d="M-21 28Q-7 10 -2 -3L6 -17Q4 -7 1 2Q-5 19 -16 33L-19 32Z"/></g></defs></svg>
+  <header class="shell masthead">
+    <a class="brand" href="#top" aria-label="PaperGrid AI Studio home">
+      <svg width="35" height="38" viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(12 32) rotate(33) scale(.15)"><use href="#wing-a" fill="#173c32"/><use href="#wing-b" fill="#173c32"/><use href="#stalk" fill="#173c32"/></g><circle cx="32" cy="31" r="3.8" fill="#c34223"/></svg>
+      <span>PaperGrid</span><small>AI Studio</small>
+    </a>
+    <nav aria-label="Tutorial"><a href="#cut">Carve</a><a href="#turn">Rotate</a><a href="#wrap">Wrap</a><a href="#proof">Proof</a></nav>
+    <a class="mast-dl download" href="tile.svg" download="tile.svg" data-file="tile">Download SVG <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V15M7 10L12 15L17 10M4 16V20H20V16"/></svg></a>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div class="kicker hero-kicker"><svg width="24" height="24" aria-hidden="true" viewBox="-33 -33 66 66"><use xlink:href="#corolla" fill="currentColor"/><use xlink:href="#button" fill="#f8f5eb"/></svg> <span>Print study</span> <i></i> 01</div>
+        <h1 id="page-title">One leaf,<br><em>on repeat.</em></h1>
+        <p class="dek">Carve a leaf with negative space, turn it into two rosettes and print a seamless pattern from a single SVG tile.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#cut">Build the pattern <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5L19 20M6 20H19V7"/></svg></a>
+          <a class="text-link" href="#proof">Test the seams</a>
+        </div>
+        <p class="byline">An independent tutorial by <strong>PaperGrid AI Studio</strong>.<br> Made with an AI programming agent.</p>
+      </div>
+      <figure class="hero-plate">
+        <div class="register"><div class="print hero-print">
+          <svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" viewBox="0 0 660 570" aria-label="A repeat of curving leaves with dotted flowers and carved seed marks." preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="660" height="570" fill="var(--ink0)"/><g transform="translate(171 108)"><use xlink:href="#rosette-b"/></g><g transform="translate(171 428)"><use xlink:href="#rosette-b"/></g><g transform="translate(491 108)"><use xlink:href="#rosette-b"/></g><g transform="translate(491 428)"><use xlink:href="#rosette-b"/></g><g transform="translate(11 -52)"><use xlink:href="#rosette-a"/></g><g transform="translate(11 268)"><use xlink:href="#rosette-a"/></g><g transform="translate(11 588)"><use xlink:href="#rosette-a"/></g><g transform="translate(331 -52)"><use xlink:href="#rosette-a"/></g><g transform="translate(331 268)"><use xlink:href="#rosette-a"/></g><g transform="translate(331 588)"><use xlink:href="#rosette-a"/></g><g transform="translate(651 -52)"><use xlink:href="#rosette-a"/></g><g transform="translate(651 268)"><use xlink:href="#rosette-a"/></g><g transform="translate(651 588)"><use xlink:href="#rosette-a"/></g></svg>
+        </div></div>
+        <figcaption class="colourbar">
+          <span><span class="micro">Ink set</span> <strong data-ink-name>Night garden</strong></span>
+          <div class="swatches" role="group" aria-label="Choose the print colours"><button aria-label="Night garden" title="Night garden" aria-pressed="true" data-ink="garden" style="--a:#102f32;--b:#60a388;--c:#fb6033"></button><button aria-label="Persimmon" title="Persimmon" aria-pressed="false" data-ink="persimmon" style="--a:#f8edd1;--b:#27705d;--c:#eb5f21"></button><button aria-label="Indigo" title="Indigo" aria-pressed="false" data-ink="indigo" style="--a:#efecdd;--b:#23578c;--c:#bb6334"></button><button aria-label="Damson" title="Damson" aria-pressed="false" data-ink="damson" style="--a:#39233e;--b:#eb7973;--c:#ff6450"></button></div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="shell facts" aria-label="Materials and dimensions">
+      <span><svg width="20" height="20" aria-hidden="true" viewBox="-33 -33 66 66"><use xlink:href="#corolla" fill="currentColor"/></svg> Editable paths</span><i></i>
+      <span>One master leaf</span><i></i>
+      <span>320 × 320 units</span><i></i>
+      <span>Six inks + paper</span>
+    </div>
+
+    <section class="shell lesson" id="cut" aria-labelledby="cut-heading">
+      <article class="copy">
+        <div class="kicker"><span class="number">01</span> The master</div>
+        <h2 id="cut-heading">Let the paper<br>draw the veins.</h2>
+        <p>Start with an uneven outline. Bend the tip away from the stem and split the blade into two closed shapes. The slim gap between them becomes the midrib.</p>
+        <p>Cut long notches into each inner edge. Add a few tapered slivers inside each half. The <code>evenodd</code> fill rule leaves the inside of each sliver unprinted, so the background shows through.</p>
+        <p class="tip"><b>Try it.</b> Open the leaf in a vector editor and place a coloured rectangle behind it. The veins pick up that colour.</p>
+        <a class="text-link download" href="leaf.svg" download="leaf.svg" data-file="leaf">Download the leaf <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V15M7 10L12 15L17 10M4 16V20H20V16"/></svg></a>
+        <details>
+          <summary>Edit every leaf at once</summary>
+          <div class="inside"><p>In the XML view of <code>tile.svg</code>, find the two paths <code>wing-a</code> and <code>wing-b</code> inside <code>&lt;defs&gt;</code>. Edit a path to change all its impressions. The separate <code>leaf.svg</code> is a standalone drawing, so you can experiment there without changing the print.</p></div>
+        </details>
+      </article>
+      <figure class="diagram" id="cut-figure">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" viewBox="0 0 630 344" aria-label="From left to right, a closed leaf, a split blade and a finished carved leaf." ><rect x="0" y="0" width="630" height="344" fill="var(--ink0)"/><path d="M210 26V318M420 26V318" stroke="var(--ink1)" stroke-opacity=".32" fill="none" stroke-dasharray="3 6"/><use xlink:href="#plain-print" transform="translate(84 269) scale(1.16)"/><use xlink:href="#rib-print" transform="translate(294 269) scale(1.16)"/><use xlink:href="#first" transform="translate(504 269) scale(1.16)"/></svg>
+        <figcaption class="three-labels"><span>Outline</span><span>Split the blade</span><span>Cut the veins</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="shell lesson reverse" id="turn" aria-labelledby="turn-heading">
+      <article class="copy">
+        <div class="kicker"><span class="number">02</span> The rosettes</div>
+        <h2 id="turn-heading">Turn the stem<br>around a point.</h2>
+        <p>Set the pivot at the centre of a flower. Scale the leaf to 81%, move its base 15 units right and 20 up, then rotate it 70° clockwise around the pivot. Add the small seed marks to the same group.</p>
+        <p>Duplicate that group at 90°, 180° and 270°. For the second rosette, use 64%, move 11 right and 21 up, and start at 40°. The smaller leaves fit between the larger ones.</p>
+        <details>
+          <summary>See the two SVG transforms</summary>
+          <div class="inside">
+            <p>In this list, read the operations from right to left. SVG’s positive y-axis points down.</p>
+            <code>rotate(70) translate(15 -20) scale(0.81)</code>
+            <code>rotate(40) translate(11 -21) scale(0.64)</code>
+          </div>
+        </details>
+      </article>
+      <figure class="diagram" id="rotate-plate">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" viewBox="0 0 632 370" aria-label="Two rosettes, each with four leaves." id="rosettes"><rect x="0" y="0" width="632" height="370" fill="var(--ink0)"/><circle cx="176" cy="185" r="165" fill="none" stroke="var(--ink1)" stroke-opacity=".5" stroke-dasharray="2 6"/><g transform="translate(176 185) scale(0.85)"><use data-arm="1" xlink:href="#spoke-a" transform="rotate(0)"/><use data-arm="2" xlink:href="#spoke-a" transform="rotate(90)"/><use data-arm="3" xlink:href="#spoke-a" transform="rotate(180)"/><use data-arm="4" xlink:href="#spoke-a" transform="rotate(270)"/><g transform="scale(1)"><use xlink:href="#corolla" fill="var(--ink5)"/><use xlink:href="#button" fill="var(--ink6)"/></g></g><circle cx="485" cy="185" r="137" fill="none" stroke="var(--ink1)" stroke-opacity=".5" stroke-dasharray="2 6"/><g transform="translate(485 185) scale(0.875)"><use data-arm="1" xlink:href="#spoke-b" transform="rotate(0)"/><use data-arm="2" xlink:href="#spoke-b" transform="rotate(90)"/><use data-arm="3" xlink:href="#spoke-b" transform="rotate(180)"/><use data-arm="4" xlink:href="#spoke-b" transform="rotate(270)"/><g transform="scale(0.87)"><use xlink:href="#corolla" fill="var(--ink5)"/><use xlink:href="#button" fill="var(--ink6)"/></g></g></svg>
+        <figcaption class="turn-controls">
+          <span>Leaves per rosette</span>
+          <div class="button-group turn-group" role="group" aria-label="Leaves per rosette">
+            <button data-turn="1" aria-pressed="false">1</button>
+            <button data-turn="2" aria-pressed="false">2</button>
+            <button data-turn="3" aria-pressed="false">3</button>
+            <button data-turn="4" aria-pressed="true">4</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="shell lesson last-lesson" id="wrap" aria-labelledby="wrap-heading">
+      <article class="copy">
+        <div class="kicker"><span class="number">03</span> The repeat</div>
+        <h2 id="wrap-heading">Keep the corner.</h2>
+        <p>Make a 320-unit square. Measure from its top left. Put the large centre at <strong>(12, 9)</strong> and the small one half a tile across and down at <strong>(172, 169)</strong>.</p>
+        <p>The large rosette spills over two edges. Copy the whole rosette one tile to the right, one below, then one in both directions. Clip the group to the square.</p>
+        <div class="copy-list" role="group" aria-label="Build the repeat one copy at a time">
+          <button data-wrap="0" aria-pressed="false"><span class="micro">A</span><span>Start with both centres</span><code>12, 9</code></button>
+          <button data-wrap="1" aria-pressed="false"><span class="micro">+ X</span><span>Right copy</span><code>332, 9</code></button>
+          <button data-wrap="2" aria-pressed="false"><span class="micro">+ Y</span><span>Lower copy</span><code>12, 329</code></button>
+          <button data-wrap="3" aria-pressed="true"><span class="micro">X Y</span><span>Diagonal copy</span><code>332, 329</code></button>
+        </div>
+      </article>
+      <figure class="diagram tile-figure">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" role="img" viewBox="-28 -28 376 376" aria-label="One tile with crop marks. The controls add copies at the right, below and diagonally." ><rect x="0" y="0" width="320" height="320" fill="var(--ink0)"/><g clip-path="url(#trim)"><use data-copy="0" xlink:href="#rosette-b" x="172" y="169"/><use data-copy="0" xlink:href="#rosette-a" x="12" y="9"/><use data-copy="1" xlink:href="#rosette-a" x="332" y="9"/><use data-copy="2" xlink:href="#rosette-a" x="12" y="329"/><use data-copy="3" xlink:href="#rosette-a" x="332" y="329"/></g><path fill="#e9e6d8" fill-rule="evenodd" d="M-28 -28H348V348H-28ZM0 0V320H320V0Z"/><path transform="translate(0 0) scale(-1 -1)" d="M0 5V17M5 0H17" fill="none" stroke="#394f43" stroke-width=".7"/><path transform="translate(320 0) scale(1 -1)" d="M0 5V17M5 0H17" fill="none" stroke="#394f43" stroke-width=".7"/><path transform="translate(0 320) scale(-1 1)" d="M0 5V17M5 0H17" fill="none" stroke="#394f43" stroke-width=".7"/><path transform="translate(320 320) scale(1 1)" d="M0 5V17M5 0H17" fill="none" stroke="#394f43" stroke-width=".7"/><path d="M160 -6V-17M160 326V337M-6 160H-17M326 160H337" fill="none" stroke="#b93b1e" stroke-width=".9"/></svg>
+        <figcaption class="tile-caption"><span class="micro">320 × 320</span><span id="wrap-note" aria-live="polite">The diagonal copy fills the last gap.</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="proof" class="proof" aria-labelledby="proof-heading">
+      <div class="shell proof-layout">
+        <article class="copy">
+          <div class="kicker"><span class="number">04</span> The proof sheet</div>
+          <h2 id="proof-heading">Can you spot<br><em>the join?</em></h2>
+          <p>Nine copies sit side by side. Hide the guides and follow a vein across an edge. Then remove the diagonal copy or shift it one unit to see what breaks.</p>
+          <div class="proof-options" role="group" aria-label="Test a deliberate defect">
+            <button data-case="clean" aria-pressed="true">Intact</button>
+            <button data-case="diagonal" aria-pressed="false">Omit corner</button>
+            <button data-case="offset-one" aria-pressed="false">Shift 1 unit</button>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" id="show-grid" checked> Tile guides</label>
+            <label><input type="checkbox" id="show-errors"> Mark differences</label>
+          </div>
+          <div class="readout" aria-live="polite" aria-atomic="true">
+            <span class="micro">Live seam check</span>
+            <strong id="status">Preparing print…</strong>
+            <span id="numbers">Comparing the tiles with a continuous drawing.</span>
+            <span id="raw-counts"></span>
+          </div>
+          <details>
+            <summary>How the check works</summary>
+            <div class="inside">
+              <p>We render three views in this browser using the same inks. The test is a 3 × 3 repeat of the exported tile with your selected change. The baseline repeats an intact tile rebuilt from the master shapes and their design coordinates. The third view places the rosettes directly on one continuous 960 × 960 field.</p>
+              <p>At each pixel, compare both tiled views with the continuous field. A raw flag means the largest red, green or blue channel gap exceeds 24 on a 0–255 scale. We sample eight pixels on each side of the four internal seams, counting intersections once.</p>
+              <p>Clipping can change antialiasing. We mark a pixel only when its test gap exceeds its own baseline gap by more than 24. More than 0.1% extra flags triggers a warning. If raw baseline flags exceed 1%, we withhold the verdict. These thresholds apply to this artwork.</p>
+              <p>The independent MuPDF check below reports raw measurements. Proof controls leave the download intact.</p>
+            </div>
+          </details>
+          <a class="button light download" href="tile.svg" download="tile.svg" data-file="tile">Download the intact tile <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V15M7 10L12 15L17 10M4 16V20H20V16"/></svg></a>
+        </article>
+        <figure class="proof-figure">
+          <div class="proof-frame guide-on" id="proof-frame">
+            <canvas width="960" height="960" id="mosaic" aria-label="Nine repeats of the selected pattern. Guides and test defects can be toggled."></canvas>
+            <div class="guidelines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <figcaption class="colourbar">
+            <span><span class="micro">Ink set</span> <strong data-ink-name>Night garden</strong></span>
+            <div class="swatches" role="group" aria-label="Change the proof colours"><button aria-label="Night garden" title="Night garden" aria-pressed="true" data-ink="garden" style="--a:#102f32;--b:#60a388;--c:#fb6033"></button><button aria-label="Persimmon" title="Persimmon" aria-pressed="false" data-ink="persimmon" style="--a:#f8edd1;--b:#27705d;--c:#eb5f21"></button><button aria-label="Indigo" title="Indigo" aria-pressed="false" data-ink="indigo" style="--a:#efecdd;--b:#23578c;--c:#bb6334"></button><button aria-label="Damson" title="Damson" aria-pressed="false" data-ink="damson" style="--a:#39233e;--b:#eb7973;--c:#ff6450"></button></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell audit" aria-labelledby="audit-title">
+      <div>
+        <div class="kicker"><svg width="24" height="24" aria-hidden="true" viewBox="-33 -33 66 66"><use xlink:href="#corolla" fill="currentColor"/><use xlink:href="#button" fill="#f8f5eb"/></svg> Studio test</div>
+        <h2 id="audit-title">A second look.</h2>
+        <p>We checked the exported Night garden SVG in MuPDF at three sizes. The table counts raw flags in the seam bands, before any browser calibration. The intact print passes at each size. Both deliberate mistakes are visible to the test.</p>
+        <p class="method">MuPDF 1.28.6 · Maximum RGB channel difference over 24. At 1×, the intact seams still have a small peak difference of 9 from rasterisation.</p>
+        <details>
+          <summary>Reproduce the test</summary>
+          <div class="inside">
+            <p>Save the two SVGs and the verification script below together. The Python script reads the two SVGs, checks the positions and renders fresh proofs. Use <code>python -B verify.py --shapes-only</code> for a standard-library check. Run <code>python -B verify.py</code> with PyMuPDF and NumPy for pixel measurements.</p>
+            <div class="resources"><a class="text-link" download="leaf.svg" data-source="leaf">leaf.svg</a><a class="text-link" download="tile.svg" data-source="tile">tile.svg</a><a class="text-link" download="verify.py" data-source="verify">verify.py</a><a class="text-link" download="proof.json" data-source="report">proof.json</a></div>
+          </div>
+        </details>
+      </div>
+      <div class="table-box">
+        <table aria-label="Independent MuPDF seam test by bitmap resolution">
+          <thead><tr><th scope="col">Seam samples</th><th scope="col">1×</th><th scope="col">2×</th><th scope="col">3×</th></tr></thead>
+          <tbody><tr><th scope="row">Pixels checked</th><td>60,416</td><td>241,664</td><td>543,744</td></tr><tr><th scope="row">Intact tile</th><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">No corner</th><td>11,018</td><td>41,962</td><td>92,384</td></tr><tr><th scope="row">Shift by 1</th><td>3,504</td><td>12,524</td><td>25,662</td></tr></tbody>
+        </table>
+        <a class="text-link" download="proof.json" data-source="report">Full test results <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V15M7 10L12 15L17 10M4 16V20H20V16"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <p><b>PaperGrid AI Studio</b><br>Independent sample created by an AI programming agent. The carved texture comes from vector paths.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <noscript>Enable JavaScript to change the colours and run the live comparison. The static examples and the two companion SVGs can be used without it.</noscript>
+  <script type="text/plain" id="source-tile"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="320" viewBox="0 0 320 320" overflow="hidden">
+<title>One leaf, on repeat. Night garden tile</title>
+<desc>An original, editable 320 by 320 vector repeat by PaperGrid AI Studio. Made with an AI programming agent. The large rosette is printed at four translated positions. The small rosette is printed once. No external assets.</desc>
+<defs>
+<path id="wing-a" fill-rule="evenodd" d="M0 0 -0.4 -5.63 1.29 -9.66 2.95 -13.68 2.01 -16.35 0.77 -19.93 -1.02 -23.68 -3.34 -27.55 -6.1 -32.18 -9.28 -37.33 -12.79 -42.61 -16.51 -48.39 -20.36 -54.79 -24.36 -61.69 -20.35 -55.84 -16.49 -50.31 -12.76 -44.99 -9.22 -39.99 -5.92 -35.68 -2.96 -31.68 -0.41 -27.75 1.8 -24.52 3.72 -21.94 5.19 -19.28 7.42 -25.19 9.48 -31.09 11.35 -37 8.7 -39.17 5.97 -41.99 3.05 -45.02 -0.06 -48.13 -3.29 -51.67 -6.65 -55.68 -10.16 -59.87 -13.83 -64.31 -17.72 -69.15 -21.92 -74.39 -17.73 -69.75 -13.81 -65.35 -10.1 -61.16 -6.53 -57.34 -3.07 -53.96 0.26 -50.74 3.46 -47.7 6.58 -45.2 9.62 -43.1 12.49 -40.99 14.18 -47.78 15.54 -54.57 16.54 -61.36 12.61 -63.16 8.66 -65.58 4.62 -68.09 0.47 -70.7 -3.8 -73.81 -8.25 -77.24 -12.91 -80.77 -17.83 -84.64 -23.06 -88.88 -28.6 -93.44 -23.19 -89.5 -18.03 -85.8 -13.09 -82.27 -8.39 -78.94 -3.89 -76.08 0.46 -73.44 4.69 -70.84 8.84 -68.71 12.93 -67.02 16.96 -65.27 17.42 -72.21 17.52 -79.15 17.28 -86.08 13.48 -87.38 9.59 -89.12 5.62 -91.04 1.59 -92.9 -2.53 -94.92 -6.78 -97.31 -11.12 -99.89 -15.51 -102.52 -19.95 -105.36 -24.43 -108.58 -20.11 -106.17 -15.75 -103.71 -11.41 -101.38 -7.16 -99.34 -2.97 -97.45 1.18 -95.54 5.25 -93.8 9.22 -92.45 13.12 -91.28 17 -89.99 16.29 -96.9 15.31 -103.81 14.09 -110.72 9.38 -111.88 4.6 -113.54 -0.16 -115.23 -4.87 -116.9 -9.56 -118.91 -14.18 -121.19 -18.66 -123.49 -22.97 -125.96 -27.05 -128.7 -30.84 -131.66 -27.01 -129.26 -22.96 -126.99 -18.72 -124.78 -14.32 -122.74 -9.82 -121.03 -5.25 -119.39 -0.59 -117.75 4.05 -116.48 8.67 -115.51 13.35 -114.4 12.07 -120.26 10.66 -126.11 9.14 -131.97 5.05 -132.75 0.93 -133.96 -3.09 -135.17 -6.99 -136.28 -10.82 -137.66 -14.52 -139.29 -18.08 -140.88 -21.49 -142.56 -24.7 -144.48 -27.71 -146.6 -24.62 -145.16 -21.4 -143.74 -18.04 -142.31 -14.55 -141.02 -10.96 -139.99 -7.28 -138.93 -3.49 -137.83 0.33 -137.06 4.16 -136.52 8.1 -135.77 6.44 -141.55 4.69 -147.34 2.86 -153.13 -0.06 -153.66 -3 -154.51 -5.88 -155.4 -8.66 -156.16 -11.4 -157.06 -14.08 -158.18 -16.67 -159.33 -19.17 -160.46 -21.57 -161.74 -23.85 -163.25 -21.54 -162.4 -19.17 -161.48 -16.72 -160.56 -14.21 -159.79 -11.65 -159.15 -9.03 -158.42 -6.35 -157.7 -3.67 -157.26 -0.99 -156.92 1.78 -156.41 0.09 -161.44 -1.67 -166.47 -3.49 -171.5 -5.84 -171.88 -8.24 -172.56 -10.56 -173.17 -12.8 -173.71 -15.02 -174.47 -17.18 -175.32 -19.25 -176.1 -21.24 -176.98 -23.13 -177.99 -24.9 -179.09 -23.1 -178.43 -21.22 -177.8 -19.29 -177.15 -17.28 -176.51 -15.24 -176.06 -13.15 -175.63 -11 -175.09 -8.85 -174.74 -6.72 -174.57 -4.51 -174.22 -5.79 -177.62 -7.11 -181.01 -8.46 -184.41 -9.97 -184.59 -11.55 -185.04 -13.06 -185.45 -14.5 -185.71 -15.93 -186.09 -17.32 -186.62 -18.65 -187.08 -19.92 -187.51 -21.13 -188.07 -22.23 -188.74 -21.05 -188.63 -19.85 -188.45 -18.64 -188.2 -17.39 -188.02 -16.14 -187.96 -14.87 -187.8 -13.55 -187.57 -12.27 -187.54 -11.02 -187.6 -9.68 -187.44 -10.3 -188.95 -10.92 -190.45 -11.55 -191.96 -12.18 -193.47 -12.81 -194.97 -13.45 -196.48 -14.09 -197.99 -14.74 -199.49 -15.22 -201 -18.22 -199.59 -19.43 -198.08 -20.43 -196.56 -21.04 -195.05 -22.31 -193.54 -23.2 -192.02 -23.72 -190.51 -24.67 -188.99 -25.28 -187.48 -25.81 -185.96 -25.83 -184.45 -25.94 -182.93 -26.41 -181.42 -26.52 -179.91 -26.76 -178.39 -26.56 -176.88 -27.14 -175.36 -27.19 -173.85 -27.73 -172.33 -28.07 -170.82 -28.46 -169.3 -29.14 -167.79 -29.37 -166.28 -29.13 -164.76 -29.25 -163.25 -29.77 -161.73 -29.66 -160.22 -29.94 -158.7 -30.16 -157.19 -30.2 -155.68 -30.5 -154.16 -31.29 -152.65 -31.69 -151.13 -32.01 -149.62 -32.84 -148.1 -33.44 -146.59 -33.49 -145.07 -33.8 -143.56 -34.3 -142.05 -34.25 -140.53 -34.08 -139.02 -34.33 -137.5 -34.9 -135.99 -35.14 -134.47 -35.28 -132.96 -35.87 -131.44 -36.51 -129.93 -37.45 -128.42 -37.58 -126.9 -37.68 -125.39 -37.8 -123.87 -37.61 -122.36 -36.01 -120.84 -36.67 -119.33 -36.74 -117.82 -36.96 -116.3 -36.65 -114.79 -36.73 -113.27 -36.68 -111.76 -37.24 -110.24 -37.17 -108.73 -36.46 -107.21 -36.16 -105.7 -35.79 -104.19 -35.5 -102.67 -34.69 -101.16 -34.23 -99.64 -33.67 -98.13 -33.35 -96.61 -32.88 -95.1 -32.67 -93.58 -32.18 -92.07 -32.07 -90.56 -32.22 -89.04 -31.75 -87.53 -31.52 -86.01 -30.94 -84.5 -30.66 -82.98 -30.63 -81.47 -30.12 -79.96 -28.01 -78.44 -28.8 -76.93 -28.95 -75.41 -28.88 -73.9 -28.71 -72.38 -28.87 -70.87 -29.17 -69.35 -29.47 -67.84 -29.07 -66.33 -28.24 -64.81 -28.66 -63.3 -28.61 -61.78 -27.18 -60.27 -27.89 -58.75 -27.53 -57.24 -27.96 -55.72 -27.93 -54.21 -28.32 -52.7 -29 -51.18 -28.68 -49.67 -28.5 -48.15 -28.5 -46.64 -28.16 -45.12 -28.02 -43.61 -27.48 -42.09 -27.11 -40.58 -26.53 -39.07 -26.4 -37.55 -26.02 -36.04 -25.08 -34.52 -25.63 -33.01 -25.48 -31.49 -24.62 -29.98 -24.18 -28.47 -23.58 -26.95 -23.16 -25.44 -22.29 -23.92 -21.55 -22.41 -20.69 -20.89 -19.73 -19.38 -19.02 -17.86 -17.39 -16.35 -17.19 -14.84 -16.41 -13.32 -15.23 -11.81 -14.48 -10.29 -13.16 -8.78 -11.66 -7.26 -10.33 -5.75 -8.76 -4.23 -6.7 -2.72 -4.07 -1.21ZM-0.41 -9.78 -0.81 -12.24 -1.55 -14.61 -2.56 -17.02 -3.82 -19.53 -5.34 -22.16 -7.09 -24.93 -5.34 -21.69 -3.87 -18.71 -2.67 -15.98 -1.72 -13.53 -0.99 -11.42ZM-4.84 -23.32 -5.93 -25.68 -7.15 -27.76 -8.46 -29.74 -9.84 -31.67 -11.3 -33.6 -12.83 -35.53 -11.28 -33 -9.81 -30.62 -8.43 -28.41 -7.14 -26.39 -5.95 -24.64ZM-11.61 -38.25 -13.88 -42.02 -16.22 -45.74 -18.61 -49.52 -21.05 -53.38 -23.53 -57.37 -26.07 -61.47 -23.53 -57.02 -21.05 -52.79 -18.61 -48.75 -16.21 -44.95 -13.87 -41.41ZM-9.35 -36.45 -11.68 -40.07 -14.14 -43.66 -16.67 -47.33 -19.27 -51.11 -21.91 -55.03 -24.61 -59.09 -21.91 -54.66 -19.27 -50.46 -16.67 -46.5 -14.14 -42.81 -11.69 -39.42ZM5.19 -22.75 4.13 -25.52 2.72 -28.02 1.07 -30.5 -0.8 -33.02 -2.84 -35.65 -5.06 -38.39 -2.92 -34.9 -0.97 -31.7 0.77 -28.81 2.33 -26.27 3.76 -24.18ZM-5.85 -42.93 -7.33 -45.47 -8.87 -47.77 -10.46 -49.99 -12.09 -52.18 -13.76 -54.39 -15.45 -56.61 -13.78 -53.89 -12.13 -51.3 -10.52 -48.86 -8.94 -46.59 -7.39 -44.56ZM7.02 -30.16 6.28 -31.86 5.34 -33.09 4.3 -34.12 3.19 -35.02 2.03 -35.88 0.84 -36.69 1.88 -35.01 2.89 -33.51 3.87 -32.17 4.85 -31.08 5.86 -30.32ZM6.28 -37.94 2.84 -42.09 -0.98 -46.45 -5.07 -51.2 -9.41 -56.37 -13.97 -62.01 -18.86 -68.14 -13.98 -61.63 -9.45 -55.67 -5.16 -50.25 -1.1 -45.44 2.7 -41.28ZM-22.69 -63.05 -23.14 -64.13 -23.58 -64.72 -24.03 -65.1 -23.58 -64.1 -23.13 -63.32ZM-24.24 -74.02 -25.31 -75.63 -26.38 -76.88 -27.45 -77.99 -26.33 -76.42 -25.25 -75.02ZM7.15 -49.22 5.12 -51.75 2.95 -53.82 0.69 -55.74 -1.63 -57.61 -3.99 -59.51 -6.4 -61.44 -4.05 -58.67 -1.76 -56.12 0.48 -53.78 2.69 -51.76 4.89 -50.14ZM7.33 -57.95 5.32 -60.02 3.23 -61.74 1.08 -63.34 -1.1 -64.88 -3.31 -66.44 -5.56 -68.01 -3.33 -65.79 -1.15 -63.73 0.98 -61.83 3.09 -60.17 5.2 -58.8ZM-5.3 -70.76 -8.94 -74.42 -12.73 -77.79 -16.71 -81.12 -20.87 -84.5 -25.23 -88 -29.78 -91.63 -25.09 -87.37 -20.67 -83.35 -16.51 -79.59 -12.6 -76.15 -8.88 -73.12ZM-5.5 -72.77 -8.56 -75.32 -11.71 -77.81 -14.96 -80.33 -18.34 -82.92 -21.85 -85.63 -25.49 -88.44 -21.79 -85.33 -18.26 -82.39 -14.88 -79.62 -11.64 -77.06 -8.52 -74.74ZM-23.37 -78.56 -24.17 -79.63 -24.94 -80.38 -25.69 -80.99 -24.88 -79.97 -24.1 -79.09ZM-26.08 -85.26 -27.22 -86.52 -28.31 -87.44 -29.37 -88.24 -28.21 -87.02 -27.11 -85.96ZM-27.83 -89.38 -28.65 -90.32 -29.39 -90.88 -30.1 -91.29 -29.28 -90.42 -28.51 -89.71ZM7.95 -73.42 3.69 -76.31 -0.71 -79.15 -5.27 -82.08 -10 -85.16 -14.92 -88.44 -20.05 -91.91 -14.84 -87.96 -9.88 -84.31 -5.16 -80.98 -0.64 -78 3.71 -75.42ZM-13.21 -93.36 -14.74 -94.76 -16.2 -95.8 -17.64 -96.68 -19.07 -97.45 -20.48 -98.16 -21.88 -98.81 -20.35 -97.55 -18.84 -96.39 -17.35 -95.32 -15.91 -94.4 -14.52 -93.69ZM5.55 -86.64 0.41 -89.25 -4.87 -91.95 -10.3 -94.85 -15.89 -97.98 -21.62 -101.37 -27.41 -105.01 -21.55 -101.04 -15.78 -97.41 -10.16 -94.11 -4.74 -91.18 0.49 -88.66ZM-4.78 -93.77 -8.76 -96.38 -12.76 -98.73 -16.78 -101.03 -20.82 -103.33 -24.87 -105.71 -28.91 -108.16 -24.75 -105.07 -20.59 -102.21 -16.48 -99.57 -12.45 -97.22 -8.54 -95.22ZM-26.27 -94.86 -27.12 -95.82 -27.85 -96.29 -28.55 -96.56 -27.71 -95.69 -26.93 -95.03ZM-31.84 -104.99 -32.53 -105.86 -33.11 -106.22 -33.64 -106.36 -32.98 -105.58 -32.36 -105.03ZM-32.4 -109.39 -32.96 -110.19 -33.43 -110.47 -33.88 -110.53 -33.34 -109.83 -32.83 -109.35ZM10.19 -96.94 5.01 -99.32 -0.24 -101.71 -5.56 -104.23 -10.93 -106.91 -16.32 -109.8 -21.65 -112.89 -16.26 -109.44 -10.82 -106.26 -5.41 -103.38 -0.09 -100.82 5.12 -98.63ZM-7.77 -107.99 -10.78 -110.06 -13.7 -111.78 -16.57 -113.36 -19.39 -114.88 -22.17 -116.38 -24.91 -117.88 -22.11 -115.74 -19.25 -113.74 -16.35 -111.89 -13.45 -110.24 -10.57 -108.86ZM-7.98 -112.95 -11.85 -115.29 -15.61 -117.32 -19.28 -119.27 -22.85 -121.22 -26.31 -123.21 -29.64 -125.27 -26.3 -122.62 -22.79 -120.16 -19.15 -117.87 -15.43 -115.84 -11.69 -114.12ZM-32.24 -124.42 -32.96 -125.37 -33.7 -125.91 -34.44 -126.27 -33.74 -125.39 -33.01 -124.69ZM-32.27 -128.28 -32.92 -129.16 -33.6 -129.65 -34.29 -129.99 -33.66 -129.17 -32.99 -128.52ZM7.76 -119.57 5.85 -120.9 4.06 -121.66 2.33 -122.15 0.65 -122.45 -1.01 -122.66 -2.65 -122.78 -0.86 -121.72 0.94 -120.8 2.72 -120.02 4.48 -119.46 6.18 -119.21ZM4.79 -123.66 2.09 -124.7 -0.53 -125.42 -3.09 -126.01 -5.63 -126.53 -8.14 -127.04 -10.64 -127.53 -8.08 -126.46 -5.5 -125.51 -2.9 -124.68 -0.3 -124.04 2.28 -123.63ZM-3.46 -130.53 -8.49 -132.48 -13.32 -134.37 -17.95 -136.32 -22.35 -138.38 -26.5 -140.59 -30.37 -142.95 -26.55 -140.25 -22.4 -137.76 -17.96 -135.5 -13.28 -133.49 -8.42 -131.79ZM-29.49 -139.5 -30.04 -140.26 -30.66 -140.6 -31.3 -140.78 -30.76 -140.09 -30.17 -139.58ZM-29.74 -143.34 -30.26 -144.09 -30.86 -144.42 -31.49 -144.58 -30.97 -143.89 -30.4 -143.4ZM3.43 -139.59 2.1 -140.19 0.86 -140.48 -0.35 -140.63 -1.53 -140.68 -2.7 -140.67 -3.86 -140.61 -2.61 -140.15 -1.36 -139.77 -0.11 -139.46 1.12 -139.28 2.31 -139.27ZM-1.82 -147.57 -3.58 -148.69 -5.22 -149.39 -6.81 -149.91 -8.35 -150.29 -9.86 -150.61 -11.36 -150.87 -9.79 -149.92 -8.19 -149.08 -6.57 -148.35 -4.95 -147.79 -3.35 -147.46ZM-17.9 -155.73 -19.72 -156.8 -21.49 -157.61 -23.22 -158.32 -24.91 -158.98 -26.57 -159.62 -28.2 -160.26 -26.63 -159.17 -24.99 -158.17 -23.3 -157.28 -21.54 -156.52 -19.74 -155.96ZM-2.17 -152.52 -6.54 -154.04 -10.71 -155.44 -14.7 -156.84 -18.52 -158.32 -22.16 -159.9 -25.61 -161.6 -22.19 -159.47 -18.52 -157.54 -14.64 -155.82 -10.58 -154.37 -6.39 -153.21ZM-26.82 -156.27 -27.39 -157.06 -28.01 -157.35 -28.67 -157.45 -28.11 -156.75 -27.51 -156.26ZM-26.48 -160.07 -26.78 -160.68 -27.14 -160.8 -27.52 -160.72 -27.22 -160.2 -26.88 -159.88ZM-0.72 -159.22 -3.05 -160.4 -5.18 -161.07 -7.21 -161.51 -9.19 -161.82 -11.14 -162.05 -13.06 -162.23 -11.01 -161.18 -8.91 -160.29 -6.79 -159.55 -4.68 -159.03 -2.61 -158.83ZM-10.56 -163.84 -11.89 -164.57 -13.17 -165.13 -14.42 -165.62 -15.65 -166.07 -16.85 -166.49 -18.04 -166.9 -16.83 -166.21 -15.6 -165.57 -14.35 -164.98 -13.09 -164.46 -11.81 -164.06ZM-7.68 -168.51 -9.88 -169.42 -11.97 -170.04 -13.99 -170.54 -15.96 -170.97 -17.89 -171.4 -19.8 -171.83 -17.86 -170.88 -15.86 -170.05 -13.82 -169.33 -11.74 -168.77 -9.67 -168.44ZM-13.68 -171.99 -15.72 -172.98 -17.66 -173.74 -19.53 -174.4 -21.34 -175.01 -23.1 -175.63 -24.81 -176.26 -23.12 -175.21 -21.35 -174.25 -19.5 -173.4 -17.58 -172.69 -15.63 -172.17ZM-25.72 -167.47 -26.1 -168.1 -26.52 -168.26 -26.97 -168.23 -26.59 -167.68 -26.18 -167.33ZM-25.94 -172.82 -26.14 -173.33 -26.38 -173.39 -26.65 -173.25 -26.45 -172.83 -26.22 -172.6ZM-8.38 -176.51 -10.35 -177.36 -12.16 -177.84 -13.91 -178.16 -15.61 -178.38 -17.28 -178.57 -18.94 -178.74 -17.23 -177.95 -15.46 -177.27 -13.65 -176.7 -11.83 -176.32 -10.04 -176.18ZM-10.73 -181.14 -11.63 -181.56 -12.47 -181.82 -13.28 -182.01 -14.07 -182.14 -14.86 -182.25 -15.63 -182.34 -14.82 -181.99 -13.99 -181.67 -13.16 -181.4 -12.32 -181.2 -11.5 -181.08ZM-18.3 -184.69 -19.35 -185.4 -20.35 -185.88 -21.32 -186.25 -22.27 -186.56 -23.19 -186.84 -24.1 -187.09 -23.27 -186.47 -22.37 -185.91 -21.41 -185.4 -20.4 -184.99 -19.36 -184.71ZM-13.29 -184.59 -14.75 -184.94 -16.16 -185.16 -17.54 -185.34 -18.9 -185.51 -20.24 -185.68 -21.56 -185.87 -20.25 -185.45 -18.9 -185.09 -17.51 -184.8 -16.09 -184.59 -14.68 -184.5ZM-13.1 -189.22 -14.55 -189.85 -15.87 -190.2 -17.14 -190.43 -18.37 -190.59 -19.58 -190.71 -20.78 -190.82 -19.63 -190.27 -18.39 -189.79 -17.09 -189.39 -15.74 -189.11 -14.38 -189ZM-15.31 -191.22 -15.92 -191.69 -16.46 -191.89 -16.99 -191.97 -17.52 -191.96 -18.04 -191.91 -18.58 -191.81 -18.06 -191.49 -17.52 -191.22 -16.96 -191.02 -16.39 -190.9 -15.83 -190.93ZM-13.32 -194.97 -14.18 -195.63 -14.87 -195.97 -15.49 -196.15 -16.07 -196.23 -16.64 -196.26 -17.22 -196.22 -16.65 -195.76 -16.02 -195.36 -15.33 -195.02 -14.61 -194.79 -13.91 -194.72ZM-16.56 -196.78 -17.04 -197.42 -17.46 -197.77 -17.86 -197.96 -18.27 -198.06 -18.7 -198.11 -19.15 -198.1 -18.96 -197.66 -18.64 -197.27 -18.23 -196.93 -17.72 -196.68 -17.15 -196.58Z"/>
+<path id="wing-b" fill-rule="evenodd" d="M0 0 4.72 -4.73 5.97 -7.85 7.21 -10.97 9.63 -13.86 12.82 -17.44 16.65 -21.38 20.95 -25.47 25.79 -29.96 31.21 -35.02 36.99 -40.44 43.02 -46.13 49.3 -52.25 55.77 -58.88 49.61 -52.9 43.55 -47.16 37.71 -41.77 32.25 -36.88 27.18 -32.39 22.44 -28.1 18.18 -24.18 14.57 -20.87 11.5 -17.98 8.84 -15.16 10.9 -20.67 12.83 -26.17 14.62 -31.68 17.82 -34 21.43 -36.94 25.35 -40.17 29.47 -43.46 33.86 -47.04 38.58 -51.12 43.53 -55.5 48.6 -60.06 53.79 -64.95 59.02 -70.3 54.02 -65.69 49 -61.2 44.07 -57 39.37 -53.22 34.88 -49.73 30.56 -46.34 26.49 -43.26 22.76 -40.73 19.29 -38.51 15.97 -36.26 17.85 -43.57 19.36 -50.89 20.48 -58.2 24.76 -60.48 29.26 -63.47 33.89 -66.66 38.63 -69.95 43.46 -73.79 48.3 -78.11 52.99 -82.58 57.39 -87.39 61.31 -92.7 64.54 -98.44 61.17 -93.48 57.27 -88.77 52.98 -84.25 48.4 -80.07 43.71 -76.41 38.99 -72.97 34.29 -69.65 29.71 -66.92 25.27 -64.67 20.93 -62.4 21.37 -69 21.48 -75.6 21.27 -82.19 25.23 -83.92 29.15 -86.2 33.02 -88.69 36.82 -91.15 40.51 -93.87 43.99 -97.02 47.23 -100.37 50.22 -103.83 52.86 -107.57 55.06 -111.7 52.58 -108.31 49.85 -104.98 46.84 -101.84 43.54 -99.05 40.04 -96.51 36.42 -94.01 32.68 -91.7 28.81 -89.88 24.89 -88.31 20.96 -86.65 20.35 -92.52 19.54 -98.39 18.53 -104.26 22.57 -105.68 26.43 -107.58 30.16 -109.6 33.77 -111.63 37.15 -114 40.26 -116.68 43.18 -119.45 45.84 -122.4 48.17 -125.65 50.16 -129.17 47.91 -126.18 45.4 -123.34 42.68 -120.61 39.7 -118.11 36.46 -115.95 33.05 -113.88 29.51 -111.88 25.75 -110.27 21.84 -108.97 17.88 -107.6 16.47 -114.1 14.88 -120.61 13.13 -127.12 16.73 -128.26 20.12 -129.84 23.4 -131.47 26.58 -133.12 29.51 -135.1 32.2 -137.33 34.72 -139.58 36.97 -142.04 38.85 -144.77 40.34 -147.72 38.53 -145.3 36.42 -143 34.1 -140.78 31.54 -138.7 28.69 -136.94 25.69 -135.28 22.59 -133.63 19.27 -132.31 15.78 -131.28 12.27 -130.16 10.67 -135.54 8.99 -140.92 7.23 -146.29 9.95 -147.05 12.47 -148.19 14.88 -149.41 17.26 -150.51 19.49 -151.74 21.47 -153.25 23.27 -154.83 24.94 -156.41 26.34 -158.15 27.37 -160.14 25.85 -158.82 24.24 -157.45 22.47 -156.12 20.46 -155 18.29 -154.01 16.08 -152.94 13.75 -151.94 11.22 -151.27 8.59 -150.71 5.98 -149.98 4.1 -155.35 2.14 -160.72 0.11 -166.09 2.19 -166.55 4.06 -167.34 5.83 -168.15 7.6 -168.82 9.22 -169.6 10.6 -170.6 11.85 -171.61 13.01 -172.6 13.93 -173.71 14.52 -175.01 13.35 -174.34 12.16 -173.58 10.89 -172.83 9.42 -172.22 7.8 -171.73 6.19 -171.13 4.51 -170.54 2.62 -170.23 0.66 -170.01 -1.25 -169.58 -2.8 -173.47 -4.39 -177.35 -6.03 -181.24 -4.73 -181.48 -3.6 -181.98 -2.53 -182.48 -1.43 -182.84 -0.43 -183.28 0.38 -183.88 1.11 -184.48 1.82 -185.03 2.35 -185.68 2.64 -186.48 1.79 -186.23 1 -185.9 0.19 -185.54 -0.76 -185.29 -1.8 -185.11 -2.78 -184.82 -3.79 -184.52 -4.96 -184.43 -6.17 -184.4 -7.3 -184.18 -8.12 -186.05 -8.95 -187.92 -9.78 -189.79 -10.63 -191.65 -11.49 -193.52 -12.37 -195.39 -13.25 -197.26 -14.15 -199.13 -15.22 -201 -12.28 -199.59 -9.88 -198.08 -7.96 -196.56 -5.71 -195.05 -3.8 -193.54 -1.85 -192.02 -0.68 -190.51 1.84 -188.99 4 -187.48 5.63 -185.96 7.85 -184.45 9.51 -182.93 11.42 -181.42 13.28 -179.91 15.57 -178.39 16.87 -176.88 18.76 -175.36 20.45 -173.85 21.58 -172.33 23.02 -170.82 24.43 -169.3 26.04 -167.79 27.56 -166.28 29.82 -164.76 31.22 -163.25 32.97 -161.73 34.53 -160.22 35.97 -158.7 37.42 -157.19 38.22 -155.68 39.02 -154.16 40.12 -152.65 40.76 -151.13 42.35 -149.62 43.55 -148.1 44.84 -146.59 46.11 -145.07 47.54 -143.56 49.09 -142.05 48.94 -140.53 50.45 -139.02 51.23 -137.5 51.86 -135.99 52.91 -134.47 53.54 -132.96 53.94 -131.44 54.82 -129.93 56.02 -128.42 57.45 -126.9 58.53 -125.39 59.25 -123.87 60.27 -122.36 61.09 -120.84 61.99 -119.33 62.5 -117.82 62.38 -116.3 63.87 -114.79 64.76 -113.27 65.41 -111.76 65.92 -110.24 66.1 -108.73 67.38 -107.21 67.04 -105.7 68.88 -104.19 69.85 -102.67 70.15 -101.16 70.78 -99.64 71.19 -98.13 70.58 -96.61 72.1 -95.1 71.49 -93.58 71.68 -92.07 72.1 -90.56 71.76 -89.04 72.5 -87.53 72.53 -86.01 73.37 -84.5 72.93 -82.98 72.88 -81.47 73.7 -79.96 73.35 -78.44 72.27 -76.93 71.98 -75.41 71.16 -73.9 70.17 -72.38 70.35 -70.87 69.72 -69.35 69.39 -67.84 69.11 -66.33 68.8 -64.81 68.57 -63.3 67.53 -61.78 66.72 -60.27 65.86 -58.75 64.76 -57.24 63.61 -55.72 62.79 -54.21 61.56 -52.7 60.66 -51.18 60.01 -49.67 59.25 -48.15 57.84 -46.64 56.86 -45.12 56.23 -43.61 55.05 -42.09 54.12 -40.58 51.92 -39.07 51.32 -37.55 50.15 -36.04 48.07 -34.52 46.46 -33.01 45.37 -31.49 43.64 -29.98 42.25 -28.47 40.73 -26.95 39.52 -25.44 37.68 -23.92 36.31 -22.41 34.55 -20.89 32.49 -19.38 30.55 -17.86 28.05 -16.35 25.9 -14.84 23.73 -13.32 21.33 -11.81 19.19 -10.29 16.86 -8.78 14.89 -7.26 12.38 -5.75 9.67 -4.23 6.98 -2.72 3.54 -1.21ZM7.99 -9.87 11.67 -14.35 15.95 -18.79 20.87 -23.47 26.39 -28.47 32.45 -33.88 38.95 -39.7 31.98 -33.12 25.51 -27.12 19.72 -21.68 14.78 -16.91 10.83 -12.89ZM20.81 -23.8 22.97 -26.09 24.96 -28.06 26.91 -29.9 28.84 -31.66 30.77 -33.41 32.72 -35.13 30.43 -32.83 28.21 -30.66 26.1 -28.6 24.12 -26.71 22.31 -25.05ZM9.98 -13.84 16.1 -20.37 23.88 -27.77 33.08 -36.2 43.34 -45.71 54.3 -56.36 65.34 -68.18 54.15 -56.03 42.99 -45.06 32.56 -35.3 23.29 -26.78 15.65 -19.58ZM15.99 -24.31 18.29 -26.69 20.56 -28.79 22.88 -30.81 25.28 -32.83 27.78 -34.9 30.37 -37.02 27.47 -34.31 24.74 -31.78 22.19 -29.45 19.85 -27.35 17.75 -25.57ZM18.26 -28.33 19.98 -30.02 21.67 -31.52 23.38 -32.96 25.12 -34.38 26.9 -35.82 28.73 -37.28 26.72 -35.44 24.79 -33.7 22.96 -32.08 21.24 -30.6 19.66 -29.31ZM26.74 -38.36 32.87 -43.77 39.35 -49.39 46.21 -55.43 53.33 -61.96 60.54 -69.04 67.43 -76.71 60.43 -68.66 53.06 -61.21 45.77 -54.37 38.85 -48.21 32.45 -42.81ZM65.92 -75.49 66.66 -76.58 67.35 -77.37 68.01 -78.05 67.29 -77.01 66.58 -76.09ZM19.15 -42.47 23.95 -46.5 28.92 -50.26 34.12 -54.1 39.56 -58.16 45.24 -62.54 51.08 -67.25 44.94 -61.51 38.99 -56.31 33.36 -51.67 28.14 -47.69 23.37 -44.5ZM40.29 -60.89 42.09 -62.99 43.75 -64.6 45.36 -66 46.94 -67.25 48.51 -68.42 50.05 -69.53 48.32 -67.59 46.6 -65.8 44.9 -64.14 43.26 -62.68 41.7 -61.51ZM35.31 -62.04 39.62 -65.52 43.97 -69 48.34 -72.63 52.69 -76.43 56.93 -80.45 60.95 -84.69 56.9 -80.05 52.61 -75.73 48.2 -71.72 43.79 -68.05 39.47 -64.78ZM67.66 -82.95 68.13 -83.89 68.59 -84.45 69.05 -84.85 68.59 -83.98 68.12 -83.27ZM67.17 -89.2 67.98 -90.9 68.81 -92.15 69.64 -93.22 68.9 -91.58 68.08 -90.15ZM27.86 -69.11 29.9 -70.98 31.93 -72.42 33.95 -73.68 35.97 -74.84 37.99 -75.97 40.02 -77.06 37.94 -75.18 35.87 -73.46 33.81 -71.9 31.78 -70.58 29.79 -69.57ZM33.84 -76.8 35.92 -78.63 37.99 -80.14 40.05 -81.53 42.1 -82.86 44.14 -84.18 46.16 -85.49 44.15 -83.56 42.11 -81.77 40.04 -80.13 37.97 -78.69 35.89 -77.52ZM25.47 -74.99 28.33 -77.28 31.19 -79.27 34.05 -81.16 36.9 -83.04 39.72 -84.96 42.51 -86.93 39.75 -84.29 36.93 -81.86 34.06 -79.63 31.18 -77.67 28.31 -76.05ZM35.24 -86.46 40.04 -90.55 44.62 -94.59 48.87 -98.81 52.69 -103.28 55.97 -108.08 58.64 -113.21 56.19 -107.53 53.01 -102.26 49.19 -97.43 44.87 -93.11 40.17 -89.38ZM64.42 -105.22 64.52 -106.27 64.81 -106.85 65.16 -107.24 65.05 -106.26 64.83 -105.5ZM61.17 -110.01 61.43 -111.48 61.85 -112.55 62.33 -113.46 62.09 -112.03 61.74 -110.8ZM59.16 -112.52 59.52 -114.17 60.02 -115.44 60.57 -116.58 60.26 -114.97 59.82 -113.54ZM30.92 -93.84 35.19 -97.26 39.33 -100.39 43.27 -103.55 46.95 -106.84 50.29 -110.36 53.26 -114.14 50.58 -109.61 47.4 -105.45 43.79 -101.66 39.79 -98.36 35.48 -95.64ZM33.41 -99.19 35.67 -100.79 37.9 -102.27 40.08 -103.76 42.2 -105.28 44.25 -106.85 46.21 -108.49 44.34 -106.57 42.35 -104.77 40.25 -103.1 38.07 -101.58 35.79 -100.24ZM26.83 -98.62 29.65 -100.6 32.43 -102.42 35.15 -104.22 37.79 -106.05 40.32 -107.94 42.75 -109.91 40.45 -107.54 37.99 -105.32 35.39 -103.27 32.66 -101.42 29.8 -99.82ZM36.43 -109.6 39.21 -111.86 41.91 -114.01 44.48 -116.21 46.89 -118.49 49.13 -120.91 51.17 -123.47 49.29 -120.57 47.17 -117.86 44.82 -115.36 42.25 -113.1 39.46 -111.14ZM56.75 -120.78 56.87 -121.74 57.15 -122.37 57.5 -122.87 57.37 -121.97 57.15 -121.2ZM54.46 -124.78 54.52 -125.52 54.75 -125.91 55.05 -126.17 54.97 -125.5 54.81 -124.97ZM52.96 -127.37 53.12 -128.34 53.47 -128.96 53.89 -129.44 53.71 -128.53 53.44 -127.77ZM18.3 -112.74 22.05 -115.02 25.76 -116.96 29.38 -118.85 32.88 -120.76 36.22 -122.78 39.39 -124.92 36.54 -121.99 33.39 -119.34 29.99 -116.99 26.34 -115.02 22.45 -113.5ZM18.84 -117.07 20.63 -118.3 22.49 -119.22 24.35 -120.03 26.21 -120.76 28.06 -121.47 29.9 -122.17 28.26 -120.91 26.54 -119.77 24.74 -118.75 22.87 -117.9 20.92 -117.28ZM24.11 -125.15 27.65 -127.58 31.12 -129.78 34.44 -132 37.56 -134.31 40.43 -136.78 43.02 -139.42 40.78 -136.13 38.13 -133.15 35.13 -130.47 31.78 -128.17 28.12 -126.32ZM48.41 -132.39 48.6 -133.38 49.02 -133.95 49.53 -134.35 49.32 -133.43 48.99 -132.7ZM45.25 -138.6 45.32 -139.46 45.66 -139.87 46.11 -140.08 46 -139.3 45.77 -138.72ZM42.76 -142.13 42.79 -142.94 43.09 -143.29 43.52 -143.43 43.46 -142.7 43.26 -142.18ZM18.6 -135.4 20.28 -136.93 22.09 -137.99 23.94 -138.86 25.81 -139.61 27.67 -140.33 29.52 -141.01 28.05 -139.51 26.45 -138.17 24.73 -137 22.87 -136.06 20.85 -135.44ZM27.89 -144.67 29.02 -145.87 30.19 -146.92 31.34 -147.91 32.47 -148.87 33.54 -149.84 34.57 -150.82 33.75 -149.53 32.81 -148.32 31.77 -147.19 30.61 -146.18 29.33 -145.3ZM15.57 -140.94 18.34 -142.52 21.09 -143.91 23.75 -145.28 26.29 -146.69 28.68 -148.19 30.89 -149.78 28.96 -147.7 26.75 -145.82 24.3 -144.14 21.62 -142.71 18.72 -141.59ZM25.35 -152 25.87 -153.29 26.52 -154.28 27.22 -155.13 27.94 -155.9 28.65 -156.63 29.35 -157.33 29 -156.15 28.53 -155.04 27.96 -154.02 27.27 -153.12 26.42 -152.39ZM6.88 -154.22 7.71 -155.15 8.7 -155.62 9.77 -155.87 10.89 -155.98 12.05 -156.01 13.25 -155.97 12.41 -155.26 11.5 -154.65 10.52 -154.16 9.45 -153.85 8.26 -153.79ZM15.11 -161.2 16.06 -162.1 17.02 -162.88 17.97 -163.62 18.88 -164.33 19.75 -165.05 20.56 -165.78 19.92 -164.83 19.17 -163.94 18.33 -163.11 17.38 -162.34 16.32 -161.68ZM10.83 -164.6 12.46 -165.72 14.05 -166.72 15.54 -167.7 16.92 -168.69 18.14 -169.73 19.19 -170.82 18.39 -169.46 17.33 -168.2 16.05 -167.04 14.54 -166.02 12.81 -165.17ZM21.47 -169.39 21.29 -170 21.5 -170.21 21.87 -170.26 21.99 -169.71 21.94 -169.34ZM18.73 -172.49 18.5 -173.03 18.68 -173.17 19.03 -173.14 19.19 -172.67 19.17 -172.38ZM0.84 -171.87 1.39 -172.86 2.14 -173.37 2.99 -173.66 3.91 -173.8 4.87 -173.86 5.89 -173.85 5.37 -173.1 4.73 -172.46 3.99 -171.92 3.12 -171.57 2.1 -171.47ZM3.28 -174.92 3.65 -175.31 4.12 -175.54 4.63 -175.69 5.17 -175.78 5.73 -175.85 6.3 -175.89 5.92 -175.58 5.51 -175.3 5.05 -175.07 4.54 -174.9 3.96 -174.82ZM-2.02 -178.84 -0.66 -179.75 0.66 -180.52 1.89 -181.25 3.03 -181.97 4.04 -182.69 4.92 -183.44 4.29 -182.42 3.45 -181.47 2.39 -180.6 1.13 -179.84 -0.34 -179.22ZM-0.65 -181.24 0.53 -181.76 1.73 -182.17 2.9 -182.56 4 -182.95 5.03 -183.36 5.96 -183.82 5.26 -183.13 4.4 -182.53 3.37 -182 2.2 -181.59 0.86 -181.3ZM-6.63 -186.91 -6.01 -187.7 -5.22 -188.06 -4.32 -188.23 -3.35 -188.29 -2.35 -188.29 -1.31 -188.26 -1.75 -187.61 -2.36 -187.08 -3.13 -186.65 -4.08 -186.41 -5.22 -186.41ZM-8.19 -192.81 -8.26 -193.19 -8.19 -193.39 -8.05 -193.5 -7.87 -193.55 -7.65 -193.57 -7.41 -193.54 -7.39 -193.27 -7.42 -193.03 -7.49 -192.84 -7.62 -192.7 -7.84 -192.66ZM-11.11 -194.94 -10.89 -195.35 -10.59 -195.58 -10.26 -195.72 -9.89 -195.81 -9.51 -195.87 -9.12 -195.9 -9.24 -195.58 -9.44 -195.29 -9.71 -195.05 -10.07 -194.88 -10.52 -194.81ZM-10.58 -196.73 -10.83 -197.25 -10.88 -197.53 -10.82 -197.68 -10.68 -197.75 -10.5 -197.78 -10.26 -197.76 -10.04 -197.41 -9.91 -197.09 -9.86 -196.81 -9.93 -196.62 -10.13 -196.55Z"/>
+<path id="stalk" fill-rule="evenodd" d="M-21 28Q-7 10 -2 -3L6 -17Q4 -7 1 2Q-5 19 -16 33L-19 32Z"/>
+<path id="corolla" fill-rule="evenodd" d="M18.4 -7.62C25.98 -13.7 31.98 -6 30.48 0.45C29.98 5.4 27.98 11.6 18.4 7.62C27.94 8.57 26.71 18.22 21.1 21.73C17.24 24.88 11.46 27.86 7.62 18.4C13.7 25.6 6 31.51 -0.45 30.03C-5.4 29.54 -11.6 27.57 -7.62 18.4C-8.58 27.96 -18.25 26.73 -21.75 21.12C-24.9 17.26 -27.88 11.48 -18.4 7.62C-26.08 13.7 -32.1 6 -30.59 -0.45C-30.09 -5.4 -28.09 -11.6 -18.4 -7.62C-28.44 -9.06 -27.32 -18.83 -21.68 -22.31C-17.82 -25.45 -11.99 -28.39 -7.62 -18.4C-13.7 -25.24 -6 -31.06 0.45 -29.61C5.4 -29.12 11.6 -27.18 7.62 -18.4C9.17 -28.54 18.97 -27.45 22.44 -21.8C25.58 -17.94 28.51 -12.11 18.4 -7.62ZM15.8 0Q24.98 -4.1 24.98 -0.1Q24.28 2.9 16 0.6ZM11.17 11.17Q20.45 14.65 17.62 17.48Q15.01 19.11 10.89 11.74ZM0 15.8Q4.1 24.61 0.1 24.61Q-2.9 23.93 -0.6 16ZM-11.17 11.17Q-14.67 20.47 -17.5 17.64Q-19.13 15.03 -11.74 10.89ZM-15.8 0Q-25.08 4.1 -25.08 0.1Q-24.38 -2.9 -16 -0.6ZM-11.17 -11.17Q-20.93 -15.13 -18.1 -17.96Q-15.47 -19.57 -10.89 -11.74ZM-0 -15.8Q-4.1 -24.27 -0.1 -24.27Q2.9 -23.59 0.6 -16ZM11.17 -11.17Q15.23 -21.03 18.06 -18.2Q19.67 -15.57 11.74 -10.89Z"/>
+<path id="button" fill-rule="evenodd" d="M13.3 0 12.39 4.25 10.05 7.82 6.79 10.4 2.92 11.52 -1.04 12.51 -5.31 12.1 -9.01 9.79 -11.22 6.07 -11.81 1.97 -11.8 -1.97 -11.14 -6.03 -8.44 -9.17 -5.18 -11.81 -1.09 -13.14 3.03 -11.95 6.46 -9.89 9.48 -7.38 12.22 -4.2ZM3.49 0 3.25 1.11 2.66 2.07 1.92 2.94 0.9 3.54 -0.3 3.57 -1.4 3.2 -2.39 2.6 -2.93 1.59 -3.34 0.56 -3.64 -0.61 -3.22 -1.74 -2.51 -2.73 -1.41 -3.2 -0.28 -3.42 0.82 -3.24 1.95 -2.98 2.94 -2.29 3.47 -1.19ZM8.53 0.51 8.45 0.9 8.3 1.29 8 1.6 7.61 1.79 7.17 1.82 6.75 1.71 6.41 1.44 6.14 1.12 5.99 0.72 5.93 0.29 6.11 -0.12 6.42 -0.42 6.79 -0.61 7.18 -0.72 7.61 -0.79 8.04 -0.64 8.38 -0.33 8.55 0.08ZM4.56 6.56 4.49 7 4.23 7.35 3.91 7.64 3.5 7.74 3.09 7.89 2.65 7.8 2.26 7.57 2.01 7.2 1.96 6.77 1.93 6.35 2.06 5.95 2.31 5.61 2.64 5.3 3.09 5.24 3.52 5.3 3.87 5.54 4.22 5.78 4.41 6.15ZM-2.78 6.05 -2.87 6.46 -3.05 6.84 -3.32 7.21 -3.75 7.34 -4.19 7.36 -4.57 7.16 -4.92 6.96 -5.27 6.69 -5.45 6.28 -5.39 5.84 -5.24 5.43 -4.94 5.13 -4.58 4.93 -4.19 4.81 -3.76 4.78 -3.35 4.94 -3.05 5.25 -2.84 5.63ZM-5.94 -0.51 -6.04 -0.09 -6.24 0.29 -6.58 0.55 -6.97 0.71 -7.39 0.83 -7.84 0.76 -8.22 0.5 -8.43 0.11 -8.56 -0.3 -8.57 -0.72 -8.45 -1.13 -8.18 -1.47 -7.83 -1.74 -7.39 -1.79 -6.97 -1.72 -6.61 -1.53 -6.25 -1.31 -6.03 -0.93ZM-1.9 -6.56 -1.94 -6.13 -2.12 -5.73 -2.46 -5.44 -2.87 -5.28 -3.3 -5.34 -3.69 -5.45 -4.09 -5.61 -4.4 -5.92 -4.53 -6.34 -4.55 -6.78 -4.34 -7.17 -4.03 -7.46 -3.7 -7.7 -3.31 -7.87 -2.87 -7.84 -2.48 -7.65 -2.18 -7.35 -1.97 -6.98ZM5.4 -6.05 5.31 -5.64 5.1 -5.27 4.78 -5 4.4 -4.81 3.97 -4.7 3.54 -4.83 3.19 -5.09 2.98 -5.46 2.82 -5.84 2.84 -6.26 2.91 -6.68 3.13 -7.07 3.56 -7.23 3.98 -7.31 4.39 -7.24 4.78 -7.11 5.14 -6.87 5.41 -6.5Z"/>
+<path id="pip" fill-rule="evenodd" d="M-12 .1C-6 -2.3 7 -8.7 10 -3.9Q16 2.4 7.5 4.5Q1.2 5 -12 .1ZM-4 0Q8 -3.5 8.8 -.5Q9 .9 6 1.1Q-2 .8 -4 0Z"/>
+<path id="pin" fill-rule="evenodd" d="M2.17 0 2.01 0.69 1.65 1.28 1.19 1.82 0.55 2.19 -0.18 2.21 -0.87 1.98 -1.48 1.61 -1.82 0.98 -2.07 0.35 -2.25 -0.38 -2 -1.08 -1.56 -1.69 -0.87 -1.99 -0.18 -2.12 0.51 -2.01 1.21 -1.85 1.82 -1.42 2.15 -0.74Z"/>
+<g id="first">
+<use xlink:href="#wing-a" fill="#abd2a9"/>
+<use xlink:href="#wing-b" fill="#60a388"/>
+<use xlink:href="#stalk" fill="#abd2a9"/>
+</g>
+<g id="second">
+<use xlink:href="#wing-a" fill="#f5e4ad"/>
+<use xlink:href="#wing-b" fill="#dfaa52"/>
+<use xlink:href="#stalk" fill="#f5e4ad"/>
+</g>
+<g id="spoke-a">
+<use xlink:href="#first" transform="rotate(70) translate(15 -20) scale(0.81)"/>
+<use xlink:href="#pip" fill="#ffc35f" transform="translate(41 -41) rotate(-45) scale(0.87 0.87)"/>
+<use xlink:href="#pin" fill="#fb6033" transform="translate(51.8 -50.8) rotate(0) scale(0.88 0.88)"/>
+</g>
+<g id="rosette-a">
+<use xlink:href="#spoke-a" transform="rotate(0)"/>
+<use xlink:href="#spoke-a" transform="rotate(90)"/>
+<use xlink:href="#spoke-a" transform="rotate(180)"/>
+<use xlink:href="#spoke-a" transform="rotate(270)"/>
+<g transform="scale(1)">
+<use xlink:href="#corolla" fill="#fb6033"/>
+<use xlink:href="#button" fill="#ffc35f"/>
+</g>
+</g>
+<g id="spoke-b">
+<use xlink:href="#second" transform="rotate(40) translate(11 -21) scale(0.64)"/>
+<use xlink:href="#pip" fill="#fb6033" transform="translate(71 16) rotate(12) scale(1.14 1.14)"/>
+<use xlink:href="#pip" fill="#ffc35f" transform="translate(65 2) rotate(-1) scale(0.68 0.68)"/>
+<use xlink:href="#pip" fill="#ffc35f" transform="translate(62 27) rotate(24) scale(0.7 0.7)"/>
+<use xlink:href="#pin" fill="#fb6033" transform="translate(91 20) rotate(0) scale(1.18 1.18)"/>
+</g>
+<g id="rosette-b">
+<use xlink:href="#spoke-b" transform="rotate(0)"/>
+<use xlink:href="#spoke-b" transform="rotate(90)"/>
+<use xlink:href="#spoke-b" transform="rotate(180)"/>
+<use xlink:href="#spoke-b" transform="rotate(270)"/>
+<g transform="scale(0.87)">
+<use xlink:href="#corolla" fill="#fb6033"/>
+<use xlink:href="#button" fill="#ffc35f"/>
+</g>
+</g>
+<clipPath id="trim">
+<rect width="320" height="320"/>
+</clipPath>
+</defs>
+<g id="stock">
+<rect width="320" height="320" fill="#102f32"/>
+</g>
+<g id="impressions" clip-path="url(#trim)">
+<use id="centre-b" xlink:href="#rosette-b" x="172" y="169"/>
+<use id="corner-a" xlink:href="#rosette-a" x="12" y="9"/>
+<use id="copy-right" xlink:href="#rosette-a" x="332" y="9"/>
+<use id="copy-below" xlink:href="#rosette-a" x="12" y="329"/>
+<use id="copy-diagonal" xlink:href="#rosette-a" x="332" y="329"/>
+</g>
+</svg>
+</script>
+  <script type="text/plain" id="source-leaf"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="248" viewBox="-46 -208 128 248">
+<title>One leaf, on repeat. Night garden leaf</title>
+<desc>One original relief-style leaf on a transparent ground. Each wing is a compound path. PaperGrid AI Studio, made with an AI programming agent.</desc>
+<g id="leaf">
+<path id="wing-a" fill="#abd2a9" fill-rule="evenodd" d="M0 0 -0.4 -5.63 1.29 -9.66 2.95 -13.68 2.01 -16.35 0.77 -19.93 -1.02 -23.68 -3.34 -27.55 -6.1 -32.18 -9.28 -37.33 -12.79 -42.61 -16.51 -48.39 -20.36 -54.79 -24.36 -61.69 -20.35 -55.84 -16.49 -50.31 -12.76 -44.99 -9.22 -39.99 -5.92 -35.68 -2.96 -31.68 -0.41 -27.75 1.8 -24.52 3.72 -21.94 5.19 -19.28 7.42 -25.19 9.48 -31.09 11.35 -37 8.7 -39.17 5.97 -41.99 3.05 -45.02 -0.06 -48.13 -3.29 -51.67 -6.65 -55.68 -10.16 -59.87 -13.83 -64.31 -17.72 -69.15 -21.92 -74.39 -17.73 -69.75 -13.81 -65.35 -10.1 -61.16 -6.53 -57.34 -3.07 -53.96 0.26 -50.74 3.46 -47.7 6.58 -45.2 9.62 -43.1 12.49 -40.99 14.18 -47.78 15.54 -54.57 16.54 -61.36 12.61 -63.16 8.66 -65.58 4.62 -68.09 0.47 -70.7 -3.8 -73.81 -8.25 -77.24 -12.91 -80.77 -17.83 -84.64 -23.06 -88.88 -28.6 -93.44 -23.19 -89.5 -18.03 -85.8 -13.09 -82.27 -8.39 -78.94 -3.89 -76.08 0.46 -73.44 4.69 -70.84 8.84 -68.71 12.93 -67.02 16.96 -65.27 17.42 -72.21 17.52 -79.15 17.28 -86.08 13.48 -87.38 9.59 -89.12 5.62 -91.04 1.59 -92.9 -2.53 -94.92 -6.78 -97.31 -11.12 -99.89 -15.51 -102.52 -19.95 -105.36 -24.43 -108.58 -20.11 -106.17 -15.75 -103.71 -11.41 -101.38 -7.16 -99.34 -2.97 -97.45 1.18 -95.54 5.25 -93.8 9.22 -92.45 13.12 -91.28 17 -89.99 16.29 -96.9 15.31 -103.81 14.09 -110.72 9.38 -111.88 4.6 -113.54 -0.16 -115.23 -4.87 -116.9 -9.56 -118.91 -14.18 -121.19 -18.66 -123.49 -22.97 -125.96 -27.05 -128.7 -30.84 -131.66 -27.01 -129.26 -22.96 -126.99 -18.72 -124.78 -14.32 -122.74 -9.82 -121.03 -5.25 -119.39 -0.59 -117.75 4.05 -116.48 8.67 -115.51 13.35 -114.4 12.07 -120.26 10.66 -126.11 9.14 -131.97 5.05 -132.75 0.93 -133.96 -3.09 -135.17 -6.99 -136.28 -10.82 -137.66 -14.52 -139.29 -18.08 -140.88 -21.49 -142.56 -24.7 -144.48 -27.71 -146.6 -24.62 -145.16 -21.4 -143.74 -18.04 -142.31 -14.55 -141.02 -10.96 -139.99 -7.28 -138.93 -3.49 -137.83 0.33 -137.06 4.16 -136.52 8.1 -135.77 6.44 -141.55 4.69 -147.34 2.86 -153.13 -0.06 -153.66 -3 -154.51 -5.88 -155.4 -8.66 -156.16 -11.4 -157.06 -14.08 -158.18 -16.67 -159.33 -19.17 -160.46 -21.57 -161.74 -23.85 -163.25 -21.54 -162.4 -19.17 -161.48 -16.72 -160.56 -14.21 -159.79 -11.65 -159.15 -9.03 -158.42 -6.35 -157.7 -3.67 -157.26 -0.99 -156.92 1.78 -156.41 0.09 -161.44 -1.67 -166.47 -3.49 -171.5 -5.84 -171.88 -8.24 -172.56 -10.56 -173.17 -12.8 -173.71 -15.02 -174.47 -17.18 -175.32 -19.25 -176.1 -21.24 -176.98 -23.13 -177.99 -24.9 -179.09 -23.1 -178.43 -21.22 -177.8 -19.29 -177.15 -17.28 -176.51 -15.24 -176.06 -13.15 -175.63 -11 -175.09 -8.85 -174.74 -6.72 -174.57 -4.51 -174.22 -5.79 -177.62 -7.11 -181.01 -8.46 -184.41 -9.97 -184.59 -11.55 -185.04 -13.06 -185.45 -14.5 -185.71 -15.93 -186.09 -17.32 -186.62 -18.65 -187.08 -19.92 -187.51 -21.13 -188.07 -22.23 -188.74 -21.05 -188.63 -19.85 -188.45 -18.64 -188.2 -17.39 -188.02 -16.14 -187.96 -14.87 -187.8 -13.55 -187.57 -12.27 -187.54 -11.02 -187.6 -9.68 -187.44 -10.3 -188.95 -10.92 -190.45 -11.55 -191.96 -12.18 -193.47 -12.81 -194.97 -13.45 -196.48 -14.09 -197.99 -14.74 -199.49 -15.22 -201 -18.22 -199.59 -19.43 -198.08 -20.43 -196.56 -21.04 -195.05 -22.31 -193.54 -23.2 -192.02 -23.72 -190.51 -24.67 -188.99 -25.28 -187.48 -25.81 -185.96 -25.83 -184.45 -25.94 -182.93 -26.41 -181.42 -26.52 -179.91 -26.76 -178.39 -26.56 -176.88 -27.14 -175.36 -27.19 -173.85 -27.73 -172.33 -28.07 -170.82 -28.46 -169.3 -29.14 -167.79 -29.37 -166.28 -29.13 -164.76 -29.25 -163.25 -29.77 -161.73 -29.66 -160.22 -29.94 -158.7 -30.16 -157.19 -30.2 -155.68 -30.5 -154.16 -31.29 -152.65 -31.69 -151.13 -32.01 -149.62 -32.84 -148.1 -33.44 -146.59 -33.49 -145.07 -33.8 -143.56 -34.3 -142.05 -34.25 -140.53 -34.08 -139.02 -34.33 -137.5 -34.9 -135.99 -35.14 -134.47 -35.28 -132.96 -35.87 -131.44 -36.51 -129.93 -37.45 -128.42 -37.58 -126.9 -37.68 -125.39 -37.8 -123.87 -37.61 -122.36 -36.01 -120.84 -36.67 -119.33 -36.74 -117.82 -36.96 -116.3 -36.65 -114.79 -36.73 -113.27 -36.68 -111.76 -37.24 -110.24 -37.17 -108.73 -36.46 -107.21 -36.16 -105.7 -35.79 -104.19 -35.5 -102.67 -34.69 -101.16 -34.23 -99.64 -33.67 -98.13 -33.35 -96.61 -32.88 -95.1 -32.67 -93.58 -32.18 -92.07 -32.07 -90.56 -32.22 -89.04 -31.75 -87.53 -31.52 -86.01 -30.94 -84.5 -30.66 -82.98 -30.63 -81.47 -30.12 -79.96 -28.01 -78.44 -28.8 -76.93 -28.95 -75.41 -28.88 -73.9 -28.71 -72.38 -28.87 -70.87 -29.17 -69.35 -29.47 -67.84 -29.07 -66.33 -28.24 -64.81 -28.66 -63.3 -28.61 -61.78 -27.18 -60.27 -27.89 -58.75 -27.53 -57.24 -27.96 -55.72 -27.93 -54.21 -28.32 -52.7 -29 -51.18 -28.68 -49.67 -28.5 -48.15 -28.5 -46.64 -28.16 -45.12 -28.02 -43.61 -27.48 -42.09 -27.11 -40.58 -26.53 -39.07 -26.4 -37.55 -26.02 -36.04 -25.08 -34.52 -25.63 -33.01 -25.48 -31.49 -24.62 -29.98 -24.18 -28.47 -23.58 -26.95 -23.16 -25.44 -22.29 -23.92 -21.55 -22.41 -20.69 -20.89 -19.73 -19.38 -19.02 -17.86 -17.39 -16.35 -17.19 -14.84 -16.41 -13.32 -15.23 -11.81 -14.48 -10.29 -13.16 -8.78 -11.66 -7.26 -10.33 -5.75 -8.76 -4.23 -6.7 -2.72 -4.07 -1.21ZM-0.41 -9.78 -0.81 -12.24 -1.55 -14.61 -2.56 -17.02 -3.82 -19.53 -5.34 -22.16 -7.09 -24.93 -5.34 -21.69 -3.87 -18.71 -2.67 -15.98 -1.72 -13.53 -0.99 -11.42ZM-4.84 -23.32 -5.93 -25.68 -7.15 -27.76 -8.46 -29.74 -9.84 -31.67 -11.3 -33.6 -12.83 -35.53 -11.28 -33 -9.81 -30.62 -8.43 -28.41 -7.14 -26.39 -5.95 -24.64ZM-11.61 -38.25 -13.88 -42.02 -16.22 -45.74 -18.61 -49.52 -21.05 -53.38 -23.53 -57.37 -26.07 -61.47 -23.53 -57.02 -21.05 -52.79 -18.61 -48.75 -16.21 -44.95 -13.87 -41.41ZM-9.35 -36.45 -11.68 -40.07 -14.14 -43.66 -16.67 -47.33 -19.27 -51.11 -21.91 -55.03 -24.61 -59.09 -21.91 -54.66 -19.27 -50.46 -16.67 -46.5 -14.14 -42.81 -11.69 -39.42ZM5.19 -22.75 4.13 -25.52 2.72 -28.02 1.07 -30.5 -0.8 -33.02 -2.84 -35.65 -5.06 -38.39 -2.92 -34.9 -0.97 -31.7 0.77 -28.81 2.33 -26.27 3.76 -24.18ZM-5.85 -42.93 -7.33 -45.47 -8.87 -47.77 -10.46 -49.99 -12.09 -52.18 -13.76 -54.39 -15.45 -56.61 -13.78 -53.89 -12.13 -51.3 -10.52 -48.86 -8.94 -46.59 -7.39 -44.56ZM7.02 -30.16 6.28 -31.86 5.34 -33.09 4.3 -34.12 3.19 -35.02 2.03 -35.88 0.84 -36.69 1.88 -35.01 2.89 -33.51 3.87 -32.17 4.85 -31.08 5.86 -30.32ZM6.28 -37.94 2.84 -42.09 -0.98 -46.45 -5.07 -51.2 -9.41 -56.37 -13.97 -62.01 -18.86 -68.14 -13.98 -61.63 -9.45 -55.67 -5.16 -50.25 -1.1 -45.44 2.7 -41.28ZM-22.69 -63.05 -23.14 -64.13 -23.58 -64.72 -24.03 -65.1 -23.58 -64.1 -23.13 -63.32ZM-24.24 -74.02 -25.31 -75.63 -26.38 -76.88 -27.45 -77.99 -26.33 -76.42 -25.25 -75.02ZM7.15 -49.22 5.12 -51.75 2.95 -53.82 0.69 -55.74 -1.63 -57.61 -3.99 -59.51 -6.4 -61.44 -4.05 -58.67 -1.76 -56.12 0.48 -53.78 2.69 -51.76 4.89 -50.14ZM7.33 -57.95 5.32 -60.02 3.23 -61.74 1.08 -63.34 -1.1 -64.88 -3.31 -66.44 -5.56 -68.01 -3.33 -65.79 -1.15 -63.73 0.98 -61.83 3.09 -60.17 5.2 -58.8ZM-5.3 -70.76 -8.94 -74.42 -12.73 -77.79 -16.71 -81.12 -20.87 -84.5 -25.23 -88 -29.78 -91.63 -25.09 -87.37 -20.67 -83.35 -16.51 -79.59 -12.6 -76.15 -8.88 -73.12ZM-5.5 -72.77 -8.56 -75.32 -11.71 -77.81 -14.96 -80.33 -18.34 -82.92 -21.85 -85.63 -25.49 -88.44 -21.79 -85.33 -18.26 -82.39 -14.88 -79.62 -11.64 -77.06 -8.52 -74.74ZM-23.37 -78.56 -24.17 -79.63 -24.94 -80.38 -25.69 -80.99 -24.88 -79.97 -24.1 -79.09ZM-26.08 -85.26 -27.22 -86.52 -28.31 -87.44 -29.37 -88.24 -28.21 -87.02 -27.11 -85.96ZM-27.83 -89.38 -28.65 -90.32 -29.39 -90.88 -30.1 -91.29 -29.28 -90.42 -28.51 -89.71ZM7.95 -73.42 3.69 -76.31 -0.71 -79.15 -5.27 -82.08 -10 -85.16 -14.92 -88.44 -20.05 -91.91 -14.84 -87.96 -9.88 -84.31 -5.16 -80.98 -0.64 -78 3.71 -75.42ZM-13.21 -93.36 -14.74 -94.76 -16.2 -95.8 -17.64 -96.68 -19.07 -97.45 -20.48 -98.16 -21.88 -98.81 -20.35 -97.55 -18.84 -96.39 -17.35 -95.32 -15.91 -94.4 -14.52 -93.69ZM5.55 -86.64 0.41 -89.25 -4.87 -91.95 -10.3 -94.85 -15.89 -97.98 -21.62 -101.37 -27.41 -105.01 -21.55 -101.04 -15.78 -97.41 -10.16 -94.11 -4.74 -91.18 0.49 -88.66ZM-4.78 -93.77 -8.76 -96.38 -12.76 -98.73 -16.78 -101.03 -20.82 -103.33 -24.87 -105.71 -28.91 -108.16 -24.75 -105.07 -20.59 -102.21 -16.48 -99.57 -12.45 -97.22 -8.54 -95.22ZM-26.27 -94.86 -27.12 -95.82 -27.85 -96.29 -28.55 -96.56 -27.71 -95.69 -26.93 -95.03ZM-31.84 -104.99 -32.53 -105.86 -33.11 -106.22 -33.64 -106.36 -32.98 -105.58 -32.36 -105.03ZM-32.4 -109.39 -32.96 -110.19 -33.43 -110.47 -33.88 -110.53 -33.34 -109.83 -32.83 -109.35ZM10.19 -96.94 5.01 -99.32 -0.24 -101.71 -5.56 -104.23 -10.93 -106.91 -16.32 -109.8 -21.65 -112.89 -16.26 -109.44 -10.82 -106.26 -5.41 -103.38 -0.09 -100.82 5.12 -98.63ZM-7.77 -107.99 -10.78 -110.06 -13.7 -111.78 -16.57 -113.36 -19.39 -114.88 -22.17 -116.38 -24.91 -117.88 -22.11 -115.74 -19.25 -113.74 -16.35 -111.89 -13.45 -110.24 -10.57 -108.86ZM-7.98 -112.95 -11.85 -115.29 -15.61 -117.32 -19.28 -119.27 -22.85 -121.22 -26.31 -123.21 -29.64 -125.27 -26.3 -122.62 -22.79 -120.16 -19.15 -117.87 -15.43 -115.84 -11.69 -114.12ZM-32.24 -124.42 -32.96 -125.37 -33.7 -125.91 -34.44 -126.27 -33.74 -125.39 -33.01 -124.69ZM-32.27 -128.28 -32.92 -129.16 -33.6 -129.65 -34.29 -129.99 -33.66 -129.17 -32.99 -128.52ZM7.76 -119.57 5.85 -120.9 4.06 -121.66 2.33 -122.15 0.65 -122.45 -1.01 -122.66 -2.65 -122.78 -0.86 -121.72 0.94 -120.8 2.72 -120.02 4.48 -119.46 6.18 -119.21ZM4.79 -123.66 2.09 -124.7 -0.53 -125.42 -3.09 -126.01 -5.63 -126.53 -8.14 -127.04 -10.64 -127.53 -8.08 -126.46 -5.5 -125.51 -2.9 -124.68 -0.3 -124.04 2.28 -123.63ZM-3.46 -130.53 -8.49 -132.48 -13.32 -134.37 -17.95 -136.32 -22.35 -138.38 -26.5 -140.59 -30.37 -142.95 -26.55 -140.25 -22.4 -137.76 -17.96 -135.5 -13.28 -133.49 -8.42 -131.79ZM-29.49 -139.5 -30.04 -140.26 -30.66 -140.6 -31.3 -140.78 -30.76 -140.09 -30.17 -139.58ZM-29.74 -143.34 -30.26 -144.09 -30.86 -144.42 -31.49 -144.58 -30.97 -143.89 -30.4 -143.4ZM3.43 -139.59 2.1 -140.19 0.86 -140.48 -0.35 -140.63 -1.53 -140.68 -2.7 -140.67 -3.86 -140.61 -2.61 -140.15 -1.36 -139.77 -0.11 -139.46 1.12 -139.28 2.31 -139.27ZM-1.82 -147.57 -3.58 -148.69 -5.22 -149.39 -6.81 -149.91 -8.35 -150.29 -9.86 -150.61 -11.36 -150.87 -9.79 -149.92 -8.19 -149.08 -6.57 -148.35 -4.95 -147.79 -3.35 -147.46ZM-17.9 -155.73 -19.72 -156.8 -21.49 -157.61 -23.22 -158.32 -24.91 -158.98 -26.57 -159.62 -28.2 -160.26 -26.63 -159.17 -24.99 -158.17 -23.3 -157.28 -21.54 -156.52 -19.74 -155.96ZM-2.17 -152.52 -6.54 -154.04 -10.71 -155.44 -14.7 -156.84 -18.52 -158.32 -22.16 -159.9 -25.61 -161.6 -22.19 -159.47 -18.52 -157.54 -14.64 -155.82 -10.58 -154.37 -6.39 -153.21ZM-26.82 -156.27 -27.39 -157.06 -28.01 -157.35 -28.67 -157.45 -28.11 -156.75 -27.51 -156.26ZM-26.48 -160.07 -26.78 -160.68 -27.14 -160.8 -27.52 -160.72 -27.22 -160.2 -26.88 -159.88ZM-0.72 -159.22 -3.05 -160.4 -5.18 -161.07 -7.21 -161.51 -9.19 -161.82 -11.14 -162.05 -13.06 -162.23 -11.01 -161.18 -8.91 -160.29 -6.79 -159.55 -4.68 -159.03 -2.61 -158.83ZM-10.56 -163.84 -11.89 -164.57 -13.17 -165.13 -14.42 -165.62 -15.65 -166.07 -16.85 -166.49 -18.04 -166.9 -16.83 -166.21 -15.6 -165.57 -14.35 -164.98 -13.09 -164.46 -11.81 -164.06ZM-7.68 -168.51 -9.88 -169.42 -11.97 -170.04 -13.99 -170.54 -15.96 -170.97 -17.89 -171.4 -19.8 -171.83 -17.86 -170.88 -15.86 -170.05 -13.82 -169.33 -11.74 -168.77 -9.67 -168.44ZM-13.68 -171.99 -15.72 -172.98 -17.66 -173.74 -19.53 -174.4 -21.34 -175.01 -23.1 -175.63 -24.81 -176.26 -23.12 -175.21 -21.35 -174.25 -19.5 -173.4 -17.58 -172.69 -15.63 -172.17ZM-25.72 -167.47 -26.1 -168.1 -26.52 -168.26 -26.97 -168.23 -26.59 -167.68 -26.18 -167.33ZM-25.94 -172.82 -26.14 -173.33 -26.38 -173.39 -26.65 -173.25 -26.45 -172.83 -26.22 -172.6ZM-8.38 -176.51 -10.35 -177.36 -12.16 -177.84 -13.91 -178.16 -15.61 -178.38 -17.28 -178.57 -18.94 -178.74 -17.23 -177.95 -15.46 -177.27 -13.65 -176.7 -11.83 -176.32 -10.04 -176.18ZM-10.73 -181.14 -11.63 -181.56 -12.47 -181.82 -13.28 -182.01 -14.07 -182.14 -14.86 -182.25 -15.63 -182.34 -14.82 -181.99 -13.99 -181.67 -13.16 -181.4 -12.32 -181.2 -11.5 -181.08ZM-18.3 -184.69 -19.35 -185.4 -20.35 -185.88 -21.32 -186.25 -22.27 -186.56 -23.19 -186.84 -24.1 -187.09 -23.27 -186.47 -22.37 -185.91 -21.41 -185.4 -20.4 -184.99 -19.36 -184.71ZM-13.29 -184.59 -14.75 -184.94 -16.16 -185.16 -17.54 -185.34 -18.9 -185.51 -20.24 -185.68 -21.56 -185.87 -20.25 -185.45 -18.9 -185.09 -17.51 -184.8 -16.09 -184.59 -14.68 -184.5ZM-13.1 -189.22 -14.55 -189.85 -15.87 -190.2 -17.14 -190.43 -18.37 -190.59 -19.58 -190.71 -20.78 -190.82 -19.63 -190.27 -18.39 -189.79 -17.09 -189.39 -15.74 -189.11 -14.38 -189ZM-15.31 -191.22 -15.92 -191.69 -16.46 -191.89 -16.99 -191.97 -17.52 -191.96 -18.04 -191.91 -18.58 -191.81 -18.06 -191.49 -17.52 -191.22 -16.96 -191.02 -16.39 -190.9 -15.83 -190.93ZM-13.32 -194.97 -14.18 -195.63 -14.87 -195.97 -15.49 -196.15 -16.07 -196.23 -16.64 -196.26 -17.22 -196.22 -16.65 -195.76 -16.02 -195.36 -15.33 -195.02 -14.61 -194.79 -13.91 -194.72ZM-16.56 -196.78 -17.04 -197.42 -17.46 -197.77 -17.86 -197.96 -18.27 -198.06 -18.7 -198.11 -19.15 -198.1 -18.96 -197.66 -18.64 -197.27 -18.23 -196.93 -17.72 -196.68 -17.15 -196.58Z"/>
+<path id="wing-b" fill="#60a388" fill-rule="evenodd" d="M0 0 4.72 -4.73 5.97 -7.85 7.21 -10.97 9.63 -13.86 12.82 -17.44 16.65 -21.38 20.95 -25.47 25.79 -29.96 31.21 -35.02 36.99 -40.44 43.02 -46.13 49.3 -52.25 55.77 -58.88 49.61 -52.9 43.55 -47.16 37.71 -41.77 32.25 -36.88 27.18 -32.39 22.44 -28.1 18.18 -24.18 14.57 -20.87 11.5 -17.98 8.84 -15.16 10.9 -20.67 12.83 -26.17 14.62 -31.68 17.82 -34 21.43 -36.94 25.35 -40.17 29.47 -43.46 33.86 -47.04 38.58 -51.12 43.53 -55.5 48.6 -60.06 53.79 -64.95 59.02 -70.3 54.02 -65.69 49 -61.2 44.07 -57 39.37 -53.22 34.88 -49.73 30.56 -46.34 26.49 -43.26 22.76 -40.73 19.29 -38.51 15.97 -36.26 17.85 -43.57 19.36 -50.89 20.48 -58.2 24.76 -60.48 29.26 -63.47 33.89 -66.66 38.63 -69.95 43.46 -73.79 48.3 -78.11 52.99 -82.58 57.39 -87.39 61.31 -92.7 64.54 -98.44 61.17 -93.48 57.27 -88.77 52.98 -84.25 48.4 -80.07 43.71 -76.41 38.99 -72.97 34.29 -69.65 29.71 -66.92 25.27 -64.67 20.93 -62.4 21.37 -69 21.48 -75.6 21.27 -82.19 25.23 -83.92 29.15 -86.2 33.02 -88.69 36.82 -91.15 40.51 -93.87 43.99 -97.02 47.23 -100.37 50.22 -103.83 52.86 -107.57 55.06 -111.7 52.58 -108.31 49.85 -104.98 46.84 -101.84 43.54 -99.05 40.04 -96.51 36.42 -94.01 32.68 -91.7 28.81 -89.88 24.89 -88.31 20.96 -86.65 20.35 -92.52 19.54 -98.39 18.53 -104.26 22.57 -105.68 26.43 -107.58 30.16 -109.6 33.77 -111.63 37.15 -114 40.26 -116.68 43.18 -119.45 45.84 -122.4 48.17 -125.65 50.16 -129.17 47.91 -126.18 45.4 -123.34 42.68 -120.61 39.7 -118.11 36.46 -115.95 33.05 -113.88 29.51 -111.88 25.75 -110.27 21.84 -108.97 17.88 -107.6 16.47 -114.1 14.88 -120.61 13.13 -127.12 16.73 -128.26 20.12 -129.84 23.4 -131.47 26.58 -133.12 29.51 -135.1 32.2 -137.33 34.72 -139.58 36.97 -142.04 38.85 -144.77 40.34 -147.72 38.53 -145.3 36.42 -143 34.1 -140.78 31.54 -138.7 28.69 -136.94 25.69 -135.28 22.59 -133.63 19.27 -132.31 15.78 -131.28 12.27 -130.16 10.67 -135.54 8.99 -140.92 7.23 -146.29 9.95 -147.05 12.47 -148.19 14.88 -149.41 17.26 -150.51 19.49 -151.74 21.47 -153.25 23.27 -154.83 24.94 -156.41 26.34 -158.15 27.37 -160.14 25.85 -158.82 24.24 -157.45 22.47 -156.12 20.46 -155 18.29 -154.01 16.08 -152.94 13.75 -151.94 11.22 -151.27 8.59 -150.71 5.98 -149.98 4.1 -155.35 2.14 -160.72 0.11 -166.09 2.19 -166.55 4.06 -167.34 5.83 -168.15 7.6 -168.82 9.22 -169.6 10.6 -170.6 11.85 -171.61 13.01 -172.6 13.93 -173.71 14.52 -175.01 13.35 -174.34 12.16 -173.58 10.89 -172.83 9.42 -172.22 7.8 -171.73 6.19 -171.13 4.51 -170.54 2.62 -170.23 0.66 -170.01 -1.25 -169.58 -2.8 -173.47 -4.39 -177.35 -6.03 -181.24 -4.73 -181.48 -3.6 -181.98 -2.53 -182.48 -1.43 -182.84 -0.43 -183.28 0.38 -183.88 1.11 -184.48 1.82 -185.03 2.35 -185.68 2.64 -186.48 1.79 -186.23 1 -185.9 0.19 -185.54 -0.76 -185.29 -1.8 -185.11 -2.78 -184.82 -3.79 -184.52 -4.96 -184.43 -6.17 -184.4 -7.3 -184.18 -8.12 -186.05 -8.95 -187.92 -9.78 -189.79 -10.63 -191.65 -11.49 -193.52 -12.37 -195.39 -13.25 -197.26 -14.15 -199.13 -15.22 -201 -12.28 -199.59 -9.88 -198.08 -7.96 -196.56 -5.71 -195.05 -3.8 -193.54 -1.85 -192.02 -0.68 -190.51 1.84 -188.99 4 -187.48 5.63 -185.96 7.85 -184.45 9.51 -182.93 11.42 -181.42 13.28 -179.91 15.57 -178.39 16.87 -176.88 18.76 -175.36 20.45 -173.85 21.58 -172.33 23.02 -170.82 24.43 -169.3 26.04 -167.79 27.56 -166.28 29.82 -164.76 31.22 -163.25 32.97 -161.73 34.53 -160.22 35.97 -158.7 37.42 -157.19 38.22 -155.68 39.02 -154.16 40.12 -152.65 40.76 -151.13 42.35 -149.62 43.55 -148.1 44.84 -146.59 46.11 -145.07 47.54 -143.56 49.09 -142.05 48.94 -140.53 50.45 -139.02 51.23 -137.5 51.86 -135.99 52.91 -134.47 53.54 -132.96 53.94 -131.44 54.82 -129.93 56.02 -128.42 57.45 -126.9 58.53 -125.39 59.25 -123.87 60.27 -122.36 61.09 -120.84 61.99 -119.33 62.5 -117.82 62.38 -116.3 63.87 -114.79 64.76 -113.27 65.41 -111.76 65.92 -110.24 66.1 -108.73 67.38 -107.21 67.04 -105.7 68.88 -104.19 69.85 -102.67 70.15 -101.16 70.78 -99.64 71.19 -98.13 70.58 -96.61 72.1 -95.1 71.49 -93.58 71.68 -92.07 72.1 -90.56 71.76 -89.04 72.5 -87.53 72.53 -86.01 73.37 -84.5 72.93 -82.98 72.88 -81.47 73.7 -79.96 73.35 -78.44 72.27 -76.93 71.98 -75.41 71.16 -73.9 70.17 -72.38 70.35 -70.87 69.72 -69.35 69.39 -67.84 69.11 -66.33 68.8 -64.81 68.57 -63.3 67.53 -61.78 66.72 -60.27 65.86 -58.75 64.76 -57.24 63.61 -55.72 62.79 -54.21 61.56 -52.7 60.66 -51.18 60.01 -49.67 59.25 -48.15 57.84 -46.64 56.86 -45.12 56.23 -43.61 55.05 -42.09 54.12 -40.58 51.92 -39.07 51.32 -37.55 50.15 -36.04 48.07 -34.52 46.46 -33.01 45.37 -31.49 43.64 -29.98 42.25 -28.47 40.73 -26.95 39.52 -25.44 37.68 -23.92 36.31 -22.41 34.55 -20.89 32.49 -19.38 30.55 -17.86 28.05 -16.35 25.9 -14.84 23.73 -13.32 21.33 -11.81 19.19 -10.29 16.86 -8.78 14.89 -7.26 12.38 -5.75 9.67 -4.23 6.98 -2.72 3.54 -1.21ZM7.99 -9.87 11.67 -14.35 15.95 -18.79 20.87 -23.47 26.39 -28.47 32.45 -33.88 38.95 -39.7 31.98 -33.12 25.51 -27.12 19.72 -21.68 14.78 -16.91 10.83 -12.89ZM20.81 -23.8 22.97 -26.09 24.96 -28.06 26.91 -29.9 28.84 -31.66 30.77 -33.41 32.72 -35.13 30.43 -32.83 28.21 -30.66 26.1 -28.6 24.12 -26.71 22.31 -25.05ZM9.98 -13.84 16.1 -20.37 23.88 -27.77 33.08 -36.2 43.34 -45.71 54.3 -56.36 65.34 -68.18 54.15 -56.03 42.99 -45.06 32.56 -35.3 23.29 -26.78 15.65 -19.58ZM15.99 -24.31 18.29 -26.69 20.56 -28.79 22.88 -30.81 25.28 -32.83 27.78 -34.9 30.37 -37.02 27.47 -34.31 24.74 -31.78 22.19 -29.45 19.85 -27.35 17.75 -25.57ZM18.26 -28.33 19.98 -30.02 21.67 -31.52 23.38 -32.96 25.12 -34.38 26.9 -35.82 28.73 -37.28 26.72 -35.44 24.79 -33.7 22.96 -32.08 21.24 -30.6 19.66 -29.31ZM26.74 -38.36 32.87 -43.77 39.35 -49.39 46.21 -55.43 53.33 -61.96 60.54 -69.04 67.43 -76.71 60.43 -68.66 53.06 -61.21 45.77 -54.37 38.85 -48.21 32.45 -42.81ZM65.92 -75.49 66.66 -76.58 67.35 -77.37 68.01 -78.05 67.29 -77.01 66.58 -76.09ZM19.15 -42.47 23.95 -46.5 28.92 -50.26 34.12 -54.1 39.56 -58.16 45.24 -62.54 51.08 -67.25 44.94 -61.51 38.99 -56.31 33.36 -51.67 28.14 -47.69 23.37 -44.5ZM40.29 -60.89 42.09 -62.99 43.75 -64.6 45.36 -66 46.94 -67.25 48.51 -68.42 50.05 -69.53 48.32 -67.59 46.6 -65.8 44.9 -64.14 43.26 -62.68 41.7 -61.51ZM35.31 -62.04 39.62 -65.52 43.97 -69 48.34 -72.63 52.69 -76.43 56.93 -80.45 60.95 -84.69 56.9 -80.05 52.61 -75.73 48.2 -71.72 43.79 -68.05 39.47 -64.78ZM67.66 -82.95 68.13 -83.89 68.59 -84.45 69.05 -84.85 68.59 -83.98 68.12 -83.27ZM67.17 -89.2 67.98 -90.9 68.81 -92.15 69.64 -93.22 68.9 -91.58 68.08 -90.15ZM27.86 -69.11 29.9 -70.98 31.93 -72.42 33.95 -73.68 35.97 -74.84 37.99 -75.97 40.02 -77.06 37.94 -75.18 35.87 -73.46 33.81 -71.9 31.78 -70.58 29.79 -69.57ZM33.84 -76.8 35.92 -78.63 37.99 -80.14 40.05 -81.53 42.1 -82.86 44.14 -84.18 46.16 -85.49 44.15 -83.56 42.11 -81.77 40.04 -80.13 37.97 -78.69 35.89 -77.52ZM25.47 -74.99 28.33 -77.28 31.19 -79.27 34.05 -81.16 36.9 -83.04 39.72 -84.96 42.51 -86.93 39.75 -84.29 36.93 -81.86 34.06 -79.63 31.18 -77.67 28.31 -76.05ZM35.24 -86.46 40.04 -90.55 44.62 -94.59 48.87 -98.81 52.69 -103.28 55.97 -108.08 58.64 -113.21 56.19 -107.53 53.01 -102.26 49.19 -97.43 44.87 -93.11 40.17 -89.38ZM64.42 -105.22 64.52 -106.27 64.81 -106.85 65.16 -107.24 65.05 -106.26 64.83 -105.5ZM61.17 -110.01 61.43 -111.48 61.85 -112.55 62.33 -113.46 62.09 -112.03 61.74 -110.8ZM59.16 -112.52 59.52 -114.17 60.02 -115.44 60.57 -116.58 60.26 -114.97 59.82 -113.54ZM30.92 -93.84 35.19 -97.26 39.33 -100.39 43.27 -103.55 46.95 -106.84 50.29 -110.36 53.26 -114.14 50.58 -109.61 47.4 -105.45 43.79 -101.66 39.79 -98.36 35.48 -95.64ZM33.41 -99.19 35.67 -100.79 37.9 -102.27 40.08 -103.76 42.2 -105.28 44.25 -106.85 46.21 -108.49 44.34 -106.57 42.35 -104.77 40.25 -103.1 38.07 -101.58 35.79 -100.24ZM26.83 -98.62 29.65 -100.6 32.43 -102.42 35.15 -104.22 37.79 -106.05 40.32 -107.94 42.75 -109.91 40.45 -107.54 37.99 -105.32 35.39 -103.27 32.66 -101.42 29.8 -99.82ZM36.43 -109.6 39.21 -111.86 41.91 -114.01 44.48 -116.21 46.89 -118.49 49.13 -120.91 51.17 -123.47 49.29 -120.57 47.17 -117.86 44.82 -115.36 42.25 -113.1 39.46 -111.14ZM56.75 -120.78 56.87 -121.74 57.15 -122.37 57.5 -122.87 57.37 -121.97 57.15 -121.2ZM54.46 -124.78 54.52 -125.52 54.75 -125.91 55.05 -126.17 54.97 -125.5 54.81 -124.97ZM52.96 -127.37 53.12 -128.34 53.47 -128.96 53.89 -129.44 53.71 -128.53 53.44 -127.77ZM18.3 -112.74 22.05 -115.02 25.76 -116.96 29.38 -118.85 32.88 -120.76 36.22 -122.78 39.39 -124.92 36.54 -121.99 33.39 -119.34 29.99 -116.99 26.34 -115.02 22.45 -113.5ZM18.84 -117.07 20.63 -118.3 22.49 -119.22 24.35 -120.03 26.21 -120.76 28.06 -121.47 29.9 -122.17 28.26 -120.91 26.54 -119.77 24.74 -118.75 22.87 -117.9 20.92 -117.28ZM24.11 -125.15 27.65 -127.58 31.12 -129.78 34.44 -132 37.56 -134.31 40.43 -136.78 43.02 -139.42 40.78 -136.13 38.13 -133.15 35.13 -130.47 31.78 -128.17 28.12 -126.32ZM48.41 -132.39 48.6 -133.38 49.02 -133.95 49.53 -134.35 49.32 -133.43 48.99 -132.7ZM45.25 -138.6 45.32 -139.46 45.66 -139.87 46.11 -140.08 46 -139.3 45.77 -138.72ZM42.76 -142.13 42.79 -142.94 43.09 -143.29 43.52 -143.43 43.46 -142.7 43.26 -142.18ZM18.6 -135.4 20.28 -136.93 22.09 -137.99 23.94 -138.86 25.81 -139.61 27.67 -140.33 29.52 -141.01 28.05 -139.51 26.45 -138.17 24.73 -137 22.87 -136.06 20.85 -135.44ZM27.89 -144.67 29.02 -145.87 30.19 -146.92 31.34 -147.91 32.47 -148.87 33.54 -149.84 34.57 -150.82 33.75 -149.53 32.81 -148.32 31.77 -147.19 30.61 -146.18 29.33 -145.3ZM15.57 -140.94 18.34 -142.52 21.09 -143.91 23.75 -145.28 26.29 -146.69 28.68 -148.19 30.89 -149.78 28.96 -147.7 26.75 -145.82 24.3 -144.14 21.62 -142.71 18.72 -141.59ZM25.35 -152 25.87 -153.29 26.52 -154.28 27.22 -155.13 27.94 -155.9 28.65 -156.63 29.35 -157.33 29 -156.15 28.53 -155.04 27.96 -154.02 27.27 -153.12 26.42 -152.39ZM6.88 -154.22 7.71 -155.15 8.7 -155.62 9.77 -155.87 10.89 -155.98 12.05 -156.01 13.25 -155.97 12.41 -155.26 11.5 -154.65 10.52 -154.16 9.45 -153.85 8.26 -153.79ZM15.11 -161.2 16.06 -162.1 17.02 -162.88 17.97 -163.62 18.88 -164.33 19.75 -165.05 20.56 -165.78 19.92 -164.83 19.17 -163.94 18.33 -163.11 17.38 -162.34 16.32 -161.68ZM10.83 -164.6 12.46 -165.72 14.05 -166.72 15.54 -167.7 16.92 -168.69 18.14 -169.73 19.19 -170.82 18.39 -169.46 17.33 -168.2 16.05 -167.04 14.54 -166.02 12.81 -165.17ZM21.47 -169.39 21.29 -170 21.5 -170.21 21.87 -170.26 21.99 -169.71 21.94 -169.34ZM18.73 -172.49 18.5 -173.03 18.68 -173.17 19.03 -173.14 19.19 -172.67 19.17 -172.38ZM0.84 -171.87 1.39 -172.86 2.14 -173.37 2.99 -173.66 3.91 -173.8 4.87 -173.86 5.89 -173.85 5.37 -173.1 4.73 -172.46 3.99 -171.92 3.12 -171.57 2.1 -171.47ZM3.28 -174.92 3.65 -175.31 4.12 -175.54 4.63 -175.69 5.17 -175.78 5.73 -175.85 6.3 -175.89 5.92 -175.58 5.51 -175.3 5.05 -175.07 4.54 -174.9 3.96 -174.82ZM-2.02 -178.84 -0.66 -179.75 0.66 -180.52 1.89 -181.25 3.03 -181.97 4.04 -182.69 4.92 -183.44 4.29 -182.42 3.45 -181.47 2.39 -180.6 1.13 -179.84 -0.34 -179.22ZM-0.65 -181.24 0.53 -181.76 1.73 -182.17 2.9 -182.56 4 -182.95 5.03 -183.36 5.96 -183.82 5.26 -183.13 4.4 -182.53 3.37 -182 2.2 -181.59 0.86 -181.3ZM-6.63 -186.91 -6.01 -187.7 -5.22 -188.06 -4.32 -188.23 -3.35 -188.29 -2.35 -188.29 -1.31 -188.26 -1.75 -187.61 -2.36 -187.08 -3.13 -186.65 -4.08 -186.41 -5.22 -186.41ZM-8.19 -192.81 -8.26 -193.19 -8.19 -193.39 -8.05 -193.5 -7.87 -193.55 -7.65 -193.57 -7.41 -193.54 -7.39 -193.27 -7.42 -193.03 -7.49 -192.84 -7.62 -192.7 -7.84 -192.66ZM-11.11 -194.94 -10.89 -195.35 -10.59 -195.58 -10.26 -195.72 -9.89 -195.81 -9.51 -195.87 -9.12 -195.9 -9.24 -195.58 -9.44 -195.29 -9.71 -195.05 -10.07 -194.88 -10.52 -194.81ZM-10.58 -196.73 -10.83 -197.25 -10.88 -197.53 -10.82 -197.68 -10.68 -197.75 -10.5 -197.78 -10.26 -197.76 -10.04 -197.41 -9.91 -197.09 -9.86 -196.81 -9.93 -196.62 -10.13 -196.55Z"/>
+<path id="stalk" fill="#abd2a9" fill-rule="evenodd" d="M-21 28Q-7 10 -2 -3L6 -17Q4 -7 1 2Q-5 19 -16 33L-19 32Z"/>
+</g>
+</svg>
+</script>
+  <script type="text/plain" id="source-verify">"""Verify the vector repeat. It reads only the adjacent SVG and HTML files.
+
+python -B verify.py --shapes-only       Standard-library structure and placement test
+python -B verify.py                     Also compare renders (PyMuPDF and NumPy)
+
+The JSON report goes to standard output. All test mutations exist only in memory.
+Made by PaperGrid AI Studio with an AI programming agent.
+"""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+HERE = Path(__file__).resolve().parent
+SVG = "{http://www.w3.org/2000/svg}"
+XL = "{http://www.w3.org/1999/xlink}href"
+INKS = {
+  "garden": [
+    "#102f32",
+    "#abd2a9",
+    "#60a388",
+    "#f5e4ad",
+    "#dfaa52",
+    "#fb6033",
+    "#ffc35f"
+  ],
+  "persimmon": [
+    "#f8edd1",
+    "#183e38",
+    "#27705d",
+    "#c94128",
+    "#ef7646",
+    "#eb5f21",
+    "#e8a435"
+  ],
+  "indigo": [
+    "#efecdd",
+    "#192d56",
+    "#23578c",
+    "#3e7579",
+    "#749c96",
+    "#215080",
+    "#bb6334"
+  ],
+  "damson": [
+    "#39233e",
+    "#ffb69e",
+    "#eb7973",
+    "#f1ce96",
+    "#e2a450",
+    "#ff6450",
+    "#ffd28b"
+  ]
+}
+N = 320
+LIMIT = 24
+HALF_BAND = 8
+
+
+def require(condition, note):
+    if not condition:
+        raise ValueError(note)
+
+
+def vectors(source):
+    require("<!DOCTYPE" not in source and "<!ENTITY" not in source, "DTD or entities")
+    root = ET.fromstring(source)
+    require(root.tag == SVG + 'svg', "Expected SVG")
+    elements = list(root.iter())
+    ids = {el.get("id"): el for el in elements if "id" in el.attrib}
+    require(len(ids) == sum("id" in el.attrib for el in elements), "Duplicate id")
+    allowed = {"svg", "title", "desc", "defs", "path", "g", "rect", "use", "clipPath"}
+    for el in elements:
+        require(el.tag in {SVG + name for name in allowed}, "Unexpected element")
+        for name, value in el.attrib.items():
+            require(not name.lower().startswith("on") and name != "style", "Active content")
+            if "href" in name:
+                require(name == XL and value[0] == "#" and value[1:] in ids, "Non-local link")
+            if "url(" in value.lower():
+                require(name == "clip-path" and value == "url(#trim)" and "trim" in ids, "Unexpected URL")
+        if el.tag == SVG + "path":
+            require(el.get("fill-rule") == "evenodd", "Cut rule changed")
+    return root, ids
+
+
+def shapes(tile, leaf):
+    root, objects = vectors(tile)
+    _, leafparts = vectors(leaf)
+    require(root.get("viewBox") == "0 0 320 320", "Wrong tile window")
+    require((root.get("width"), root.get("height")) == ("320", "320"), "Wrong dimensions")
+    require(objects["impressions"].get("clip-path") == "url(#trim)", "Missing trim")
+    require(len(objects["impressions"]) == 5, "Expected five printed groups")
+    for key in ["wing-a", "wing-b", "stalk"]:
+        require(objects[key].get("d") == leafparts[key].get("d"), "Leaf and tile disagree")
+    wanted = {
+        "corner-a": ("a", 12, 9), "centre-b": ("b", 172, 169),
+        "copy-right": ("a", 332, 9), "copy-below": ("a", 12, 329),
+        "copy-diagonal": ("a", 332, 329)
+    }
+    for key, (kind, x, y) in wanted.items():
+        node = objects[key]
+        require(node in objects["impressions"], "Detached placement")
+        require(node.attrib == {"id": key, XL: "#rosette-" + kind, "x": str(x), "y": str(y)},
+                "Placement differs at " + key)
+    for arm, transform in [("a", "rotate(70) translate(15 -20) scale(0.81)"),
+                           ("b", "rotate(40) translate(11 -21) scale(0.64)")]:
+        rosette = objects["rosette-" + arm]
+        copies = [(e.get(XL), e.get("transform")) for e in rosette if e.tag == SVG + "use"]
+        require(copies == [("#spoke-" + arm, "rotate(%d)" % d) for d in (0, 90, 180, 270)],
+                "Check quarter turns")
+        require(objects["spoke-" + arm][0].get("transform") == transform, "Check inner placement")
+    require("PaperGrid AI Studio" in tile and "AI programming agent" in leaf, "Missing credit")
+    return {"leaf_paths_shared": 3, "quarter_turns_each": 4, "placements": 5,
+            "edge_translation": [N, N], "external_references": 0}
+
+
+def recolour(source, name):
+    colors = dict(zip(INKS['garden'], INKS[name]))
+    return re.sub(r"#[0-9A-Fa-f]{6}\b", lambda m: colors.get(m.group(), m.group()), source)
+
+
+def continuous(tile, stock):
+    # Place whole shapes on a single 960-square field. Nothing clips its interior.
+    # Do not use the placement list in tile.svg as the reference.
+    defs = tile.split("<defs>", 1)[1].split("</defs>", 1)[0]
+    defs = defs.split("<clipPath", 1)[0]
+    document = [
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+        'width="960" height="960" viewBox="0 0 960 960">',
+        '<defs>', defs, '</defs>', f'<rect width="960" height="960" fill="{stock}"/>'
+    ]
+    for kind, x, y, count in [('b', 172, 169, 3), ('a', 12, 9, 4)]:
+        for col in range(count):
+            for row in range(count):
+                document.append(f'<use xlink:href="#rosette-{kind}" x="{x+col*N}" y="{y+row*N}"/>')
+    return ''.join(document) + '</svg>'
+
+
+def mutate(text, case):
+    if case == 'clean':
+        return text
+    if case == 'offset-one':
+        original = 'id="copy-diagonal" xlink:href="#rosette-a" x="332"'
+        require(text.count(original) == 1, "Control not found")
+        return text.replace(original, original[:-4] + '333"')
+    edited, count = re.subn('<use id="copy-' + case + '" [^>]+/>', '', text)
+    require(count == 1, "Missing control")
+    return edited
+
+
+def pixels(text, scale, mu, np):
+    with mu.open(stream=text.encode("utf8"), filetype="svg") as doc:
+        page = doc[0]
+        pix = page.get_pixmap(matrix=mu.Matrix(scale, scale), colorspace=mu.csRGB, alpha=False)
+        return np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, 3)
+
+
+def compare(text, mu, np, colour, scale, cases):
+    tile = recolour(text, colour)
+    control = pixels(continuous(tile, INKS[colour][0]), scale, mu, np).astype(np.int16)
+    axis = np.arange(N * 3 * scale) + .5
+    bands = (abs(axis - N * scale) < HALF_BAND * scale) | (abs(axis - 2 * N * scale) < HALF_BAND * scale)
+    mask = bands[:, None] | bands[None, :]
+    count = int(mask.sum())
+    results = {}
+    for case in cases:
+        sheet = np.tile(pixels(mutate(tile, case), scale, mu, np), (3, 3, 1))
+        difference = np.abs(sheet - control).max(axis=2)
+        band = difference[mask]
+        n = int((band > LIMIT).sum())
+        detected = n > count / 1000
+        if case == 'clean':
+            require(not detected, f"Clean tile failed at {scale}x")
+        else:
+            require(n > count / 100, f"Control {case} not detected")
+        results[case] = {
+            "band_samples": count,
+            "different_band_pixels": int((band > 0).sum()),
+            "band_peak_channel_delta": int(band.max()),
+            "flagged_band_pixels": n,
+            "flagged_full_sheet_pixels": int((difference > LIMIT).sum()),
+            "defect_detected": bool(detected)
+        }
+    return {"palette": colour, "scale": scale, "sheet_px": 3*N*scale, "tests": results}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--shapes-only", action="store_true")
+    args = parser.parse_args()
+    tile = (HERE/"tile.svg").read_text(encoding="utf8")
+    leaf = (HERE/"leaf.svg").read_text(encoding="utf8")
+    report = {"project": "One leaf, on repeat.", "shape_checks": shapes(tile, leaf),
+              "tile_sha256_lf": hashlib.sha256(tile.encode("utf8")).hexdigest()}
+    if (HERE/"index.html").exists():
+        html = (HERE/"index.html").read_text(encoding="utf8")
+        require(tile in html and leaf in html, "Embedded artwork differs from source")
+        report["embedded_svgs_match"] = True
+    if not args.shapes_only:
+        import numpy as np
+        import pymupdf as mu
+        report["renderer"] = f"PyMuPDF {mu.VersionBind}, MuPDF {mu.VersionFitz}"
+        report["sampling"] = {
+            "unit": "SVG units",
+            "seam_centres": [N, 2*N], "band_half_width": HALF_BAND,
+            "flag_if_max_abs_rgb_difference_above": LIMIT,
+            "flag_if_fraction_in_seam_bands_above": 0.001,
+            "control_minimum_detected_fraction": 0.01,
+            "note": ("The seam bands are the union of four strips. Intersections count once. "
+                     "Antialiasing can vary by renderer. These measurements apply to this artwork.")
+        }
+        testset = ["clean", "right", "below", "diagonal", "offset-one"]
+        report["runs"] = [compare(tile, mu, np, "garden", s, testset) for s in (1, 2, 3)]
+        for colour in list(INKS)[1:]:
+            report["runs"].append(compare(tile, mu, np, colour, 1, ["clean", "diagonal"]))
+    report["result"] = "PASS"
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+</script>
+  <script type="application/json" id="source-report">{
+  "project": "One leaf, on repeat.",
+  "shape_checks": {
+    "leaf_paths_shared": 3,
+    "quarter_turns_each": 4,
+    "placements": 5,
+    "edge_translation": [
+      320,
+      320
+    ],
+    "external_references": 0
+  },
+  "tile_sha256_lf": "43ab54f6f34aac8bcd06e27b74e6e6bfcdf5a73804de269cc0a5b7ac0625054e",
+  "embedded_svgs_match": true,
+  "renderer": "PyMuPDF 2.1, MuPDF 1.28.6",
+  "sampling": {
+    "unit": "SVG units",
+    "seam_centres": [
+      320,
+      640
+    ],
+    "band_half_width": 8,
+    "flag_if_max_abs_rgb_difference_above": 24,
+    "flag_if_fraction_in_seam_bands_above": 0.001,
+    "control_minimum_detected_fraction": 0.01,
+    "note": "The seam bands are the union of four strips. Intersections count once. Antialiasing can vary by renderer. These measurements apply to this artwork."
+  },
+  "runs": [
+    {
+      "palette": "garden",
+      "scale": 1,
+      "sheet_px": 960,
+      "tests": {
+        "clean": {
+          "band_samples": 60416,
+          "different_band_pixels": 1600,
+          "band_peak_channel_delta": 9,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "right": {
+          "band_samples": 60416,
+          "different_band_pixels": 12808,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 10802,
+          "flagged_full_sheet_pixels": 81819,
+          "defect_detected": true
+        },
+        "below": {
+          "band_samples": 60416,
+          "different_band_pixels": 14800,
+          "band_peak_channel_delta": 239,
+          "flagged_band_pixels": 12944,
+          "flagged_full_sheet_pixels": 88980,
+          "defect_detected": true
+        },
+        "diagonal": {
+          "band_samples": 60416,
+          "different_band_pixels": 13042,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 11018,
+          "flagged_full_sheet_pixels": 63333,
+          "defect_detected": true
+        },
+        "offset-one": {
+          "band_samples": 60416,
+          "different_band_pixels": 7502,
+          "band_peak_channel_delta": 220,
+          "flagged_band_pixels": 3504,
+          "flagged_full_sheet_pixels": 16794,
+          "defect_detected": true
+        }
+      }
+    },
+    {
+      "palette": "garden",
+      "scale": 2,
+      "sheet_px": 1920,
+      "tests": {
+        "clean": {
+          "band_samples": 241664,
+          "different_band_pixels": 3413,
+          "band_peak_channel_delta": 11,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "right": {
+          "band_samples": 241664,
+          "different_band_pixels": 45999,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 41096,
+          "flagged_full_sheet_pixels": 313017,
+          "defect_detected": true
+        },
+        "below": {
+          "band_samples": 241664,
+          "different_band_pixels": 53923,
+          "band_peak_channel_delta": 239,
+          "flagged_band_pixels": 49654,
+          "flagged_full_sheet_pixels": 340570,
+          "defect_detected": true
+        },
+        "diagonal": {
+          "band_samples": 241664,
+          "different_band_pixels": 46641,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 41962,
+          "flagged_full_sheet_pixels": 242193,
+          "defect_detected": true
+        },
+        "offset-one": {
+          "band_samples": 241664,
+          "different_band_pixels": 20609,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 12524,
+          "flagged_full_sheet_pixels": 63327,
+          "defect_detected": true
+        }
+      }
+    },
+    {
+      "palette": "garden",
+      "scale": 3,
+      "sheet_px": 2880,
+      "tests": {
+        "clean": {
+          "band_samples": 543744,
+          "different_band_pixels": 5150,
+          "band_peak_channel_delta": 17,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "right": {
+          "band_samples": 543744,
+          "different_band_pixels": 98320,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 90612,
+          "flagged_full_sheet_pixels": 689712,
+          "defect_detected": true
+        },
+        "below": {
+          "band_samples": 543744,
+          "different_band_pixels": 116716,
+          "band_peak_channel_delta": 239,
+          "flagged_band_pixels": 109642,
+          "flagged_full_sheet_pixels": 750060,
+          "defect_detected": true
+        },
+        "diagonal": {
+          "band_samples": 543744,
+          "different_band_pixels": 100174,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 92384,
+          "flagged_full_sheet_pixels": 532608,
+          "defect_detected": true
+        },
+        "offset-one": {
+          "band_samples": 543744,
+          "different_band_pixels": 38356,
+          "band_peak_channel_delta": 235,
+          "flagged_band_pixels": 25662,
+          "flagged_full_sheet_pixels": 130800,
+          "defect_detected": true
+        }
+      }
+    },
+    {
+      "palette": "persimmon",
+      "scale": 1,
+      "sheet_px": 960,
+      "tests": {
+        "clean": {
+          "band_samples": 60416,
+          "different_band_pixels": 1672,
+          "band_peak_channel_delta": 12,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "diagonal": {
+          "band_samples": 60416,
+          "different_band_pixels": 13158,
+          "band_peak_channel_delta": 224,
+          "flagged_band_pixels": 11312,
+          "flagged_full_sheet_pixels": 64425,
+          "defect_detected": true
+        }
+      }
+    },
+    {
+      "palette": "indigo",
+      "scale": 1,
+      "sheet_px": 960,
+      "tests": {
+        "clean": {
+          "band_samples": 60416,
+          "different_band_pixels": 1684,
+          "band_peak_channel_delta": 12,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "diagonal": {
+          "band_samples": 60416,
+          "different_band_pixels": 13164,
+          "band_peak_channel_delta": 214,
+          "flagged_band_pixels": 11306,
+          "flagged_full_sheet_pixels": 64380,
+          "defect_detected": true
+        }
+      }
+    },
+    {
+      "palette": "damson",
+      "scale": 1,
+      "sheet_px": 960,
+      "tests": {
+        "clean": {
+          "band_samples": 60416,
+          "different_band_pixels": 1684,
+          "band_peak_channel_delta": 11,
+          "flagged_band_pixels": 0,
+          "flagged_full_sheet_pixels": 0,
+          "defect_detected": false
+        },
+        "diagonal": {
+          "band_samples": 60416,
+          "different_band_pixels": 13144,
+          "band_peak_channel_delta": 198,
+          "flagged_band_pixels": 11234,
+          "flagged_full_sheet_pixels": 64101,
+          "defect_detected": true
+        }
+      }
+    }
+  ],
+  "result": "PASS"
+}
+</script>
+  <script type="application/json" id="palette-data">[{"id": "garden", "label": "Night garden", "hex": ["#102f32", "#abd2a9", "#60a388", "#f5e4ad", "#dfaa52", "#fb6033", "#ffc35f"]}, {"id": "persimmon", "label": "Persimmon", "hex": ["#f8edd1", "#183e38", "#27705d", "#c94128", "#ef7646", "#eb5f21", "#e8a435"]}, {"id": "indigo", "label": "Indigo", "hex": ["#efecdd", "#192d56", "#23578c", "#3e7579", "#749c96", "#215080", "#bb6334"]}, {"id": "damson", "label": "Damson", "hex": ["#39233e", "#ffb69e", "#eb7973", "#f1ce96", "#e2a450", "#ff6450", "#ffd28b"]}]</script>
+  <script>
+(() => {
+  'use strict';
+  const get = id => document.getElementById(id);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const palettes = JSON.parse(get('palette-data').textContent);
+  const original = {};
+  for (const key of ['leaf', 'tile', 'verify', 'report']) {
+    original[key] = get('source-' + key).textContent;
+  }
+  const n = 320;
+  const side = n * 3;
+  const maxDelta = 24;
+  const maxFraction = 0.001;
+  const band = 8;
+  const mosaic = get('mosaic');
+  const notice = get('status');
+  const numbers = get('numbers');
+  const raw = get('raw-counts');
+  const readout = notice.parentElement;
+  const controls = { ink: palettes[0], defect: 'clean', serial: 0 };
+  const marks = new Map();
+  const links = new Map();
+  let result = null;
+  const comma = v => v.toLocaleString('en-US');
+
+  function pressed(selector, field, key) {
+    for (const node of all(selector)) {
+      node.setAttribute('aria-pressed', String(node.dataset[field] === key));
+    }
+  }
+
+  function recolour(source, choice) {
+    const table = new Map(palettes[0].hex.map((ink, index) => [ink, choice.hex[index]]));
+    return source.replace(/#[a-f0-9]{6}\b/ig, colour => table.get(colour) || colour)
+                 .replace('Night garden', choice.label);
+  }
+
+  function linkFile(anchors, text, name, type, key) {
+    const old = links.get(key);
+    const href = URL.createObjectURL(new Blob([text], {type}));
+    for (const anchor of anchors) {
+      anchor.href = href;
+      anchor.download = name;
+    }
+    if (old) URL.revokeObjectURL(old);
+    links.set(key, href);
+  }
+
+  function setDownloads() {
+    const suffix = controls.ink === palettes[0] ? '' : '-' + controls.ink.id;
+    for (const kind of ['tile', 'leaf']) {
+      linkFile(all('[data-file="' + kind + '"]'), recolour(original[kind], controls.ink),
+               kind + suffix + '.svg', 'image/svg+xml;charset=utf-8', kind);
+    }
+  }
+
+  function sourceLinks() {
+    const types = { tile: 'image/svg+xml', leaf: 'image/svg+xml', verify: 'text/plain', report: 'application/json' };
+    for (const anchor of all('[data-source]')) {
+      const key = anchor.dataset.source;
+      linkFile([anchor], original[key], anchor.download, types[key] + ';charset=utf-8', 'raw-' + key);
+    }
+  }
+
+  function setInk(inkId) {
+    const selected = palettes.find(p => p.id === inkId);
+    if (!selected) return;
+    controls.ink = selected;
+    selected.hex.forEach((ink, i) => document.documentElement.style.setProperty('--ink' + i, ink));
+    for (const label of all('[data-ink-name]')) label.textContent = selected.label;
+    pressed('[data-ink]', 'ink', inkId);
+    setDownloads();
+    runProof();
+  }
+
+  function setTurns(value) {
+    pressed('[data-turn]', 'turn', value);
+    for (const arm of all('[data-arm]')) {
+      arm.style.display = Number(arm.dataset.arm) <= Number(value) ? '' : 'none';
+    }
+    get('rosettes').setAttribute('aria-label', 'Two rosettes, each with ' + value + (value === '1' ? ' leaf.' : ' leaves.'));
+  }
+
+  function setWrap(stage) {
+    pressed('[data-wrap]', 'wrap', stage);
+    for (const copy of all('[data-copy]')) {
+      copy.style.display = Number(copy.dataset.copy) <= Number(stage) ? '' : 'none';
+    }
+    const caption = [
+      'The large rosette crosses two edges.',
+      'The right edge now matches the left.',
+      'A gap remains at the lower right.',
+      'The diagonal copy fills the last gap.'
+    ];
+    get('wrap-note').textContent = caption[Number(stage)];
+  }
+
+  function variant(tile, defect) {
+    if (defect === 'diagonal') return tile.replace(/<use id="copy-diagonal" [^>]+\/>/, '');
+    if (defect === 'offset-one') return tile.replace(/(<use id="copy-diagonal" [^>]* x=")332"/, '$1' + '333"');
+    return tile;
+  }
+
+  // Rebuild from the master paths and design coordinates. Neither reference uses
+  // the placement list of the test tile. Only the small reference has a trim.
+  function freshDrawing(tile, stock, across) {
+    const defs = tile.split('<defs>')[1].split('</defs>')[0].split('<clipPath')[0];
+    const size = n * across;
+    const unit = across === 1;
+    const clip = unit ? '<clipPath id="ref-trim"><rect width="320" height="320"/></clipPath>' : '';
+    const root = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ' +
+      'width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" overflow="hidden">';
+    let body = '<g><rect width="' + size + '" height="' + size + '" fill="' + stock + '"/></g>';
+    if (unit) body += '<g clip-path="url(#ref-trim)">';
+    for (const [kind, x, y, count] of [['b', 172, 169, across], ['a', 12, 9, across+1]]) {
+      for (let j=0; j<count; j++) for (let i=0; i<count; i++) {
+        body += '<use xlink:href="#rosette-' + kind + '" x="' + (x+n*i) + '" y="' + (y+n*j) + '"/>';
+      }
+    }
+    return root + '<defs>' + defs + clip + '</defs>' + body + (unit ? '</g>' : '') + '</svg>';
+  }
+
+  function reference(tile, stock) { return freshDrawing(tile, stock, 3); }
+  function baseline(tile, stock) { return freshDrawing(tile, stock, 1); }
+
+  function raster(svg) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error('SVG unavailable'));
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    });
+  }
+
+  function sheet(image, repeat) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = side;
+    const ctx = canvas.getContext('2d', {willReadFrequently:true});
+    ctx.imageSmoothingEnabled = false;
+    for (let i=0; i<repeat; i++) for (let j=0; j<repeat; j++) {
+      ctx.drawImage(image, i*side/repeat, j*side/repeat, side/repeat, side/repeat);
+    }
+    return ctx.getImageData(0, 0, side, side);
+  }
+
+  function measure(printed, standard, calibrated) {
+    const p = printed.data;
+    const s = standard.data;
+    const b = calibrated.data;
+    const flags = [];
+    const strips = new Uint8Array(side);
+    for (const centre of [n, n*2]) strips.fill(1, centre-band, centre+band);
+    let samples = 0, first = -1, ink = false;
+    let rawCount = 0, baselineCount = 0;
+    function gap(pixels, i) {
+      return Math.max(Math.abs(pixels[i]-s[i]), Math.abs(pixels[i+1]-s[i+1]), Math.abs(pixels[i+2]-s[i+2]));
+    }
+    for (let y=0; y<side; y++) {
+      for (let x=0; x<side; x++) {
+        if (!strips[x] && !strips[y]) continue;
+        const pos = 4 * (y*side + x);
+        const colour = (s[pos]<<16) + (s[pos+1]<<8) + s[pos+2];
+        if (first === -1) first = colour;
+        if (first !== colour) ink = true;
+        if (!p[pos+3] || !s[pos+3] || !b[pos+3]) throw new Error('Raster incomplete');
+        samples++;
+        const testedGap = gap(p, pos);
+        const baselineGap = gap(b, pos);
+        if (testedGap > maxDelta) rawCount++;
+        if (baselineGap > maxDelta) baselineCount++;
+        if (testedGap - baselineGap > maxDelta) flags.push(pos);
+      }
+    }
+    const bandArea = 2 * side * band * 4 - (band * 4)**2;
+    if (!ink || samples !== bandArea) throw new Error('No valid comparison available');
+    return {printed, flags, samples, rawCount, baselineCount};
+  }
+
+  function drawSheet() {
+    if (!result) return;
+    const ctx = mosaic.getContext('2d');
+    const {printed, flags} = result;
+    if (!get('show-errors').checked || !flags.length) {
+      ctx.putImageData(printed,0,0);
+      return;
+    }
+    const paint = ctx.createImageData(side, side);
+    const data = paint.data;
+    for (let j=0; j<data.length; j+=4) {
+      const g = (printed.data[j] + 2*printed.data[j+1] + printed.data[j+2]) / 4;
+      data[j] = data[j+1] = data[j+2] = 40 + g * .57;
+      data[j+3] = 255;
+    }
+    for (const j of flags) { data[j]=255; data[j+1]=31; data[j+2]=141; }
+    ctx.putImageData(paint,0,0);
+  }
+
+  async function runProof() {
+    const active = ++controls.serial;
+    const ink = controls.ink;
+    const selection = controls.defect;
+    const tile = recolour(original.tile, ink);
+    result = null;
+    readout.setAttribute('aria-busy', 'true');
+    try {
+      const key = ink.id + '/' + selection;
+      if (!marks.has(key)) {
+        const images = await Promise.all([raster(variant(tile, selection)), raster(reference(tile, ink.hex[0])), raster(baseline(tile, ink.hex[0]))]);
+        if (active !== controls.serial) return;
+        const measured = measure(sheet(images[0], 3), sheet(images[1], 1), sheet(images[2], 3));
+        if (marks.size >= 3) marks.delete(marks.keys().next().value);
+        marks.set(key, measured);
+      }
+      if (active !== controls.serial) return;
+      result = marks.get(key);
+      drawSheet();
+      const f = result.flags.length;
+      const mismatch = f > maxFraction * result.samples;
+      readout.dataset.outcome = mismatch ? 'warning' : 'pass';
+      notice.textContent = mismatch ? 'Differences detected' : 'Within tolerance';
+      numbers.textContent = comma(f) + ' extra flags across ' + comma(result.samples) + ' seam pixels.';
+      raw.textContent = 'Raw flags · Baseline ' + comma(result.baselineCount) + ' · This print ' + comma(result.rawCount);
+      if (result.baselineCount > result.samples * .01) {
+        notice.textContent = 'Unstable baseline';
+        readout.dataset.outcome = 'warning';
+        numbers.textContent = 'Baseline differences exceed 1%. See the independent print check below.';
+      } else if (selection !== 'clean' && !mismatch) {
+        notice.textContent = 'Test defect missed';
+        readout.dataset.outcome = 'warning';
+        numbers.textContent = 'This renderer did not reveal the deliberate change. See the independent results below.';
+      }
+    } catch (error) {
+      if (active !== controls.serial) return;
+      readout.dataset.outcome = 'warning';
+      notice.textContent = 'Live check unavailable';
+      raw.textContent = '';
+      numbers.textContent = 'The independent MuPDF measurements are below. The table uses the original tile.';
+      mosaic.style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(variant(tile, selection)) + '")';
+      mosaic.style.backgroundSize = '33.333333% 33.333333%';
+      const context = mosaic.getContext('2d');
+      if (context) context.clearRect(0, 0, side, side);
+    } finally {
+      if (active === controls.serial) readout.setAttribute('aria-busy', 'false');
+    }
+  }
+
+  for (const b of all('[data-ink]')) b.addEventListener('click', () => setInk(b.dataset.ink));
+  for (const b of all('[data-turn]')) b.addEventListener('click', () => setTurns(b.dataset.turn));
+  for (const b of all('[data-wrap]')) b.addEventListener('click', () => setWrap(b.dataset.wrap));
+  for (const b of all('[data-case]')) b.addEventListener('click', () => {
+    controls.defect = b.dataset.case;
+    pressed('[data-case]', 'case', controls.defect);
+    if (controls.defect === 'offset-one') get('show-errors').checked = true;
+    if (controls.defect === 'clean') get('show-errors').checked = false;
+    runProof();
+  });
+  get('show-grid').addEventListener('change', e => {
+    get('proof-frame').classList.toggle('guide-on', e.target.checked);
+  });
+  get('show-errors').addEventListener('change', drawSheet);
+  sourceLinks();
+  setInk(controls.ink.id);
+})();
+</script>
+</body>
+</html>
